@@ -12,6 +12,10 @@
 Dealing with Files
 ==================
 
+.. index::
+   single: files
+   single: persistance
+
 A lot of computer programming deals with files. After all, when we
 reboot our computers, the only thing that remains from previous sessions
 are the things that have been put on disk. Data which is stored in files
@@ -20,6 +24,9 @@ the disk even when the program isn't running..
 
 The UNIX File Concept
 ---------------------
+
+.. index::
+   single: file descriptors
 
 Each operating system has its own way of dealing with files. However,
 the UNIX method, which is used on Linux, is the simplest and most
@@ -32,6 +39,14 @@ using its file descriptor. When you are done reading and writing, you
 then close the file, which then makes the file descriptor useless.
 
 In our programs we will deal with files in the following ways:
+
+.. index::
+   single: open
+   single: permissions
+   single: file descriptors
+   single: read
+   single: write
+   single: close
 
 1. Tell Linux the name of the file to open, and in what mode you want it
    opened (read, write, both read and write, create it if it doesn't
@@ -77,6 +92,9 @@ In our programs we will deal with files in the following ways:
 Buffers and ``.bss``
 --------------------
 
+.. index::
+   single: buffers
+
 In the previous section we mentioned buffers without explaining what
 they were. A buffer is a continuous block of bytes used for bulk data
 transfer. When you request to read a file, the operating system needs to
@@ -94,11 +112,20 @@ and continue reading. You would probably wind up with some characters
 left over in your buffer in this case, which you would use as the
 starting point when you next need data from the file. [2]_
 
+.. index::
+   single: buffers
+
 Another thing to note is that buffers are a fixed size, set by the
 programmer. So, if you want to read in data 500 bytes at a time, you
 send the ``read`` system call the address of a 500-byte unused location,
 and send it the number 500 so it knows how big it is. You can make it
 smaller or bigger, depending on your application's needs.
+
+.. index::
+   single: .byte
+   single: .text
+   single: .data
+   single: .bss
 
 To create a buffer, you need to either reserve static or dynamic
 storage. Static storage is what we have talked about so far, storage
@@ -126,6 +153,9 @@ reserve storage. In order to do this, we do the following commands:
    .section .bss
        .lcomm my_buffer, 500
 
+.. index::
+   single: .lcomm
+
 This directive, ``.lcomm``, will create a symbol, ``my_buffer``,
 that refers to a 500-byte storage location that we can use as a buffer.
 We can then do the following, assuming we have opened a file for reading
@@ -137,6 +167,9 @@ and have placed the file descriptor in %ebx:
        movl $500, %edx
        movl $3, %eax
        int  $0x80
+
+.. index::
+   single: direct addressing mode
 
 This will read up to 500 bytes into our buffer. In this example, I
 placed a dollar sign in front of ``my_buffer``. Remember that the reason
@@ -150,9 +183,20 @@ start of our buffer, which is the address of ``my_buffer``) into
 Standard and Special Files
 --------------------------
 
+.. index::
+   single: file descriptors
+
 You might think that programs start without any files open by default.
 This is not true. Linux programs usually have at least three open file
 descriptors when they begin. They are:
+
+.. index::
+   single: STDIN
+   single: standard input
+   single: STDOUT
+   single: standard output
+   single: STDERR
+   single: standard error
 
 STDIN
    This is the *standard input*. It is a read-only file, and usually
@@ -169,11 +213,22 @@ STDERR
    to ``STDERR``. This way, if you want to, you can split them up into
    separate places. This is always file descriptor 2.
 
+.. index::
+   single: files
+   single: command-line
+   single: file descriptors
+
 Any of these "files" can be redirected from or to a real file, rather
 than a screen or a keyboard. This is outside the scope of this book, but
 any good book on the UNIX command-line will describe it in detail. The
 program itself does not even need to be aware of this indirection - it
 can just use the standard file descriptors as usual.
+
+.. index::
+   single: files
+   single: special files
+   single: pipes
+   single: regular files
 
 Notice that many of the files you write to aren't files at all.
 UNIX-based operating systems treat all input/output systems as files.
@@ -214,6 +269,10 @@ and smaller chunks until it's small enough that you can easily solve the
 problem. Then you can build these chunks back up until you have a
 working program. [4]_
 
+.. index::
+   single: .equ
+   single: 0x80
+
 You may have been thinking that you will never remember all of these
 numbers being thrown at you - the system call numbers, the interrupt
 number, etc. In this program we will also introduce a new directive,
@@ -229,6 +288,9 @@ substitute ``0x80`` for that. So now, you can write
 which is much easier to read, and much easier to remember. Coding is
 complex, but there are a lot of things we can do like this to make it
 easier.
+
+.. index::
+   single: labels
 
 Here is the program. Note that we have more labels than we actually use
 for jumps, because some of them are just there for clarity. Try to trace
@@ -263,6 +325,10 @@ of your original file.
 
 Let's examine how the program works.
 
+.. index::
+   single: constants
+   single: .equ
+
 The first section of the program is marked ``CONSTANTS``. In
 programming, a constant is a value that is assigned when a program
 assembles or compiles, and is never changed. I make a habit of placing
@@ -274,6 +340,9 @@ them. [5]_ In assembly language, we declare constants with the
 ``.equ`` directive as mentioned before. Here, we simply give names
 to all of the standard numbers we've used so far, like system call
 numbers, the syscall interrupt number, and file open options.
+
+.. index::
+   single: buffer
 
 The next section is marked ``BUFFERS``. We only use one buffer in this
 program, which we call ``BUFFER_DATA``. We also define a constant,
@@ -297,6 +366,9 @@ this one function. We have these definitions:
        .equ  LOWERCASE_Z, 'z'
        .equ  UPPER_CONVERSION, 'A' - 'a'
 
+.. index::
+   single: ASCII
+
 The first two simply define the letters that are the boundaries of what
 we are searching for. Remember that in the computer, letters are
 represented as numbers. Therefore, we can use ``LOWERCASE_A`` in
@@ -310,6 +382,10 @@ If that doesn't make sense, look at the ASCII code tables themselves
 character ``A`` is 65 and the character ``a`` is 97. The conversion
 factor is then -32. For any lowercase letter if you add -32, you will
 get its capital equivalent.
+
+.. index::
+   single: function parameters
+   single: return address
 
 After this, we have some constants labeled ``STACK POSITIONS``.
 Remember that function parameters are pushed onto the stack before
@@ -356,6 +432,9 @@ for this is
 
        movb  (%eax,%edi,1), %cl
 
+.. index::
+   single: indexed indirect addressing mode
+
 It is using an indexed indirect addressing mode. It says to start at
 %eax and go %edi locations forward, with each location
 being 1 byte big. It takes the value found there, and put it in
@@ -379,9 +458,17 @@ it's easy to see where the parts of the program are.
 Now we know how the conversion process works. Now we need to figure out
 how to get the data in and out of the files.
 
+.. index::
+   single: open
+
 Before reading and writing the files we must open them. The UNIX
 ``open`` system call is what handles this. It takes the following
 parameters:
+
+.. index::
+   single: null character
+   single: octal
+   single: permissions
 
 -  %eax contains the system call number as usual - 5 in
    this case.
@@ -405,6 +492,10 @@ parameters:
 
 After making the system call, the file descriptor of the newly-opened
 file is stored in %eax.
+
+.. index::
+   single: command-line
+   single: argv
 
 So, what files are we opening? In this example, we will be opening the
 files specified on the command-line. Fortunately, command-line
@@ -441,6 +532,10 @@ program - we are just operating on straight sequences of characters. We
 could read it in with as little or as large of chunks as we want, and it
 still would work properly.
 
+.. index::
+   single: read
+   single: buffer
+
 The first part of the loop is to read the data. This uses the
 ``read`` system call. This call just takes a file descriptor to read
 from, a buffer to write into, and the size of the buffer (i.e. - the
@@ -455,6 +550,9 @@ the buffer we just read in and the number of characters read in the
 previous system call. After this function executes, the buffer should be
 capitalized and ready to write out. The registers are then restored with
 what they had before.
+
+.. index::
+   single: write
 
 Finally, we issue a ``write`` system call, which is exactly like
 the ``read`` system call, except that it moves the data from the buffer
@@ -529,7 +627,7 @@ Going Further
    display.
 
 .. [4]
-   Maureen Sprankle's Problem Solving and Programming Concepts is an
+   Maureen Sprankle's *Problem Solving and Programming Concepts* is an
    excellent book on the problem-solving process applied to computer
    programming.
 

@@ -92,10 +92,18 @@ Pointer
 The Memory Layout of a Linux Program
 ------------------------------------
 
+.. index::
+   single: .section
+
 When you program is loaded into memory, each ``.section`` is
 loaded into its own region of memory. All of the code and data declared
 in each section is brought together, even if they were separated in your
 source code.
+
+.. index::
+   single: .text
+   single: .data
+   single: .bss
 
 The actual instructions (the ``.text`` section) are loaded at the
 address 0x08048000 (numbers starting with ``0x`` are in hexadecimal,
@@ -144,6 +152,10 @@ is the same as
        movl (%esp), %eax
        addl $4, %esp
 
+.. index::
+   single: system break
+   single: current break
+
 Your program's data region starts at the bottom of memory and goes up.
 The stack starts at the top of memory, and moves downward with each
 push. This middle part between the stack and your program's data
@@ -155,7 +167,10 @@ happen if you try to access data before the beginning of your program,
 the *system break* (also called the *current break* or just the
 *break*).
 
-|Memory Layout of a Linux Program at Startup|
+.. figure:: _static/memorylayout.png
+   :alt: Memory Layout of a Linux Program at Startup
+
+   *Memory Layout of a Linux Program at Startup*
 
 Every Memory Address is a Lie
 -----------------------------
@@ -164,10 +179,16 @@ So, why does the computer not allow you to access memory in the break
 area? To answer this question, we will have to delve into the depths of
 how your computer really handles memory.
 
+.. index::
+   single: virtual memory
+
 You may have wondered, since every program gets loaded into the same
 place in memory, don't they step on each other, or overwrite each other?
 It would seem so. However, as a program writer, you only access *virtual
 memory*.
+
+.. index::
+   single: physical memory
 
 *Physical memory* refers to the actual RAM chips inside your computer
 and what they contain. It's usually between 16 and 512 Megabytes on
@@ -178,6 +199,11 @@ loading your program, Linux finds an empty physical memory space large
 enough to fit your program, and then tells the processor to pretend that
 this memory is actually at the address 0x0804800 to load your program
 into. Confused yet? Let me explain further.
+
+.. index::
+   single: virtual address
+   single: physical address
+   single: mapping
 
 Each program gets its own sandbox to play in. Every program running on
 your computer thinks that it was loaded at memory address 0x0804800, and
@@ -262,6 +288,11 @@ Here is an overview of the way memory accesses are handled under Linux:
 It's a lot of work for the operating system, but it gives the user and
 the programmer great flexibility when it comes to memory management.
 
+.. index::
+   single: pages
+   single: swapping
+   single: memory pages
+
 Now, in order to make the process more efficient, memory is separated
 out into groups called *pages*. When running Linux on x86 processors, a
 page is 4096 bytes of memory. All of the memory mappings are done a page
@@ -274,6 +305,9 @@ Otherwise, Linux may have to keep moving pages on and off of disk to
 satisfy your memory needs. Disk access is slow, so this can really slow
 down your program.
 
+.. index::
+   single: swap death
+
 Sometimes so many programs can be loaded that there is hardly enough
 physical memory for them. They wind up spending more time just swapping
 memory on and off of disk than they do actually processing it. This
@@ -281,7 +315,11 @@ leads to a condition called *swap death* which leads to your system
 being unresponsive and unproductive. It's usually usually recoverable if
 you start terminating your memory-hungry programs, but it's a pain.
 
-.. note::
+.. admonition:: Resident Set Size
+   :class: note
+
+   .. index::
+      single: resident set size
 
    The amount of memory that your program currently has in physical
    memory is called its resident set size, and can be viewed by using
@@ -292,6 +330,9 @@ you start terminating your memory-hungry programs, but it's a pain.
 
 Getting More Memory
 -------------------
+
+.. index::
+   single: virtual memory
 
 We now know that Linux maps all of our virtual memory into physical
 memory or swap. If you try to access a piece of virtual memory that
@@ -306,6 +347,9 @@ how long the person's file will be. You could try to find a maximum file
 size, and just tell the user that they can't go beyond that, but that's
 a waste if the file is small. Therefore Linux has a facility to move the
 break point to accommodate an application's memory needs.
+
+.. index::
+   single: brk
 
 If you need more memory, you can just tell Linux where you want the new
 break point to be, and Linux will map all the memory you need between
@@ -322,6 +366,9 @@ enough physical memory or swap to fulfill your request, Linux will
 return a zero in %eax. Also, if you call ``brk`` with a zero in
 %ebx, it will simply return the last usable memory address.
 
+.. index::
+   single: memory manager
+
 The problem with this method is keeping track of the memory we request.
 Let's say I need to move the break to have room to load a file, and then
 need to move a break again to load another file. Let's say I then get
@@ -329,6 +376,10 @@ rid of the first file. You now have a giant gap in memory that's mapped,
 but that you aren't using. If you continue to move the break in this way
 for each file you load, you can easily run out of memory. So, what is
 needed is a *memory manager*.
+
+.. index::
+   single: dynamic memory allocation
+   single: heap
 
 A memory manager is a set of routines that takes care of the dirty work
 of getting your program memory for you. Most memory managers have two
@@ -393,6 +444,10 @@ At the beginning of the program, we have two locations set up:
    current_break:
        .long 0
 
+.. index::
+   single: heap
+   single: current break
+
 Remember, the section of memory being managed is commonly referred to as
 the *heap*. When we assemble the program, we have no idea where the
 beginning of the heap is, nor where the current break is. Therefore, we
@@ -440,6 +495,9 @@ Finally, we have our Linux system call definitions:
 
 The ``allocate_init`` function
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. index::
+   single: brk
 
 Okay, this is a simple function. All it does is set up the
 ``heap_begin`` and ``current_break`` variables we discussed earlier. So,
@@ -711,6 +769,11 @@ are in memory. In fact, although our ``allocate`` function is one of the
 slowest of all memory managers, the ``deallocate`` function is one of
 the fastest.
 
+.. index::
+   single: kernel mode
+   single: user mode
+   single: context switch
+
 Another performance problem is the number of times we're calling the
 ``brk`` system call. System calls take a long time. They aren't like
 functions, because the processor has to switch modes. Your program isn't
@@ -972,4 +1035,3 @@ Going Further
    doesn't have to always be interrupting your programs to retrieve
    pages off the disk.
 
-.. |Memory Layout of a Linux Program at Startup| image:: _static/memorylayout.png

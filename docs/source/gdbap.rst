@@ -74,6 +74,10 @@ directory. The output should look similar to this:
    This GDB was configured as "i386-redhat-linux"...
    (gdb)
 
+.. index::
+   single: GDB
+   single: run
+
 Depending on which version of GDB you are running, this output may vary
 slightly. At this point, the program is loaded, but is not running yet.
 The debugger is waiting your command. To run your program, just type in
@@ -91,12 +95,18 @@ say this:
    Current language:  auto; currently asm
    (gdb)
 
+.. index::
+   single: SIGINT
+
 This tells you that the program was interrupted by the SIGINT signal
 (from your control-c), and was within the section labeled
 ``start_loop``, and was executing on line 34 when it stopped. It gives
 you the code that it is about to execute. Depending on exactly when you
 hit control-c, it may have stopped on a different line or a different
 instruction than the example.
+
+.. index::
+   single: stepi
 
 One of the best ways to find bugs in a program is to follow the flow of
 the program to see where it is branching incorrectly. To follow the flow
@@ -124,6 +134,9 @@ like this:
    (gdb) step
    32              cmpl $0, %eax
 
+.. index::
+   single: loop
+
 As you can tell, it has looped. In general, this is good, since we wrote
 it to loop. However, the problem is that it is *never stopping*.
 Therefore, to find out what the problem is, let's look at the point in
@@ -141,6 +154,10 @@ a programmer to forget to include a way to exit a loop. However, this is
 not the case here. Second, you should make sure that ``loop_exit``
 actually is outside the loop. If we put the label in the wrong place,
 strange things would happen. However, again, this is not the case.
+
+.. index::
+   single: info register
+   single: print
 
 Neither of those potential problems are the culprit. So, the next option
 is that perhaps %eax has the wrong value. There are two ways to
@@ -209,6 +226,9 @@ find errors in your programs.
 Breakpoints and Other GDB Features
 ----------------------------------
 
+.. index::
+   single: breakpoints
+
 The program we entered in the last section had an infinite loop, and
 could be easily stopped using control-c. Other programs may simply abort
 or finish with errors. In these cases, control-c doesn't help, because
@@ -216,6 +236,10 @@ by the time you press control-c, the program is already finished. To fix
 this, you need to set *breakpoints*. A breakpoint is a place in the
 source code that you have marked to indicate to the debugger that it
 should stop the program when it hits that point.
+
+.. index::
+   single: breakpoints
+   single: break
 
 To set breakpoints you have to set them up before you run the program.
 Before issuing the ``run`` command, you can set up breakpoints using the
@@ -234,6 +258,10 @@ could set a breakpoint for the factorial function by typing in
 after the function call and the function setup (it skips the pushing of
 %ebp and the copying of %esp).
 
+.. index::
+   single: nexti
+   single: stepi
+
 When stepping through code, you often don't want to have to step through
 every instruction of every function. Well-tested functions are usually a
 waste of time to step through except on rare occasion. Therefore, if you
@@ -243,6 +271,9 @@ Otherwise, with ``stepi``, GDB would step you through every instruction
 within every called function.
 
 .. warning::
+
+   .. index::
+      single: interrupts
 
    One problem that GDB has is with handling interrupts. Often times GDB
    will miss the instruction that immediately follows an interrupt. The
@@ -257,6 +288,13 @@ GDB Quick-Reference
 This quick-reference table is copyright 2002 Robert M. Dondero, Jr., and
 is used by permission in this book. Parameters listed in brackets are
 optional.
+
+.. rubric:: Common GDB Debugging Commands
+
+.. index::
+   single: quit
+   single: help
+   single: directory
 
 .. list-table:: Miscellaneous
    :header-rows: 1
@@ -273,6 +311,11 @@ optional.
      - Add directories ``dir1``, ``dir2``, etc. to the list of
        directories searched for source files.
 
+.. index::
+   single: run
+   single: set
+   single: show
+
 .. list-table:: Running the Program
    :header-rows: 1
    :widths: 30 70
@@ -287,6 +330,18 @@ optional.
        ``arg2``, etc.
    * - ``show args``
      - Print the program's command-line arguments.
+
+.. index::
+   single: info
+   single: break
+   single: condition
+   single: command
+   single: continue
+   single: kill
+   single: delete
+   single: clear
+   single: disable
+   single: enable
 
 .. list-table:: Using Breakpoints
    :header-rows: 1
@@ -330,6 +385,11 @@ optional.
      - Enable breakpoints *bpnum1*, *bpnum2*, etc., or all
        breakpoints if none specified.
 
+.. index::
+   single: nexti
+   single: stepi
+   single: finish
+
 .. list-table:: Stepping through the Program
    :header-rows: 1
    :widths: 30 70
@@ -343,6 +403,14 @@ optional.
      - "Step into" the next instruction (follows function calls).
    * - ``finish``
      - "Step out" of the current function.
+
+.. index::
+   single: info registers
+   single: print
+   single: x
+   single: info display
+   single: display
+   single: undisplay
 
 .. list-table:: Examining Registers and Memory
    :header-rows: 1
@@ -377,6 +445,13 @@ optional.
        memory address *addr*.
    * - ``undisplay`` *displaynum*
      - Remove *displaynum* from the display list.
+
+.. index::
+   single: where
+   single: backtrace
+   single: frame
+   single: up
+   single: down
 
 .. list-table:: Examining the Call Stack
    :header-rows: 1

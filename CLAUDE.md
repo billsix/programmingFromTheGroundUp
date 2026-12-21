@@ -61,9 +61,10 @@ verified to compile to `.s`; non-host binaries aren't executed (would need qemu)
 
 Active work goes in `tasks/` (per the global convention); completed work is archived
 under `tasks/archive/<YYYY>/<MM>/<DD>/`. The main open item is `tasks/build-matrix.md`:
-ship cross-arch `.s` listings (`asm-out/<arch>/<demo>.s`) built at image time. Smaller
-open items (GFDL license-text cleanup, an Inkscape-script typo) are recorded in the
-archived `tasks/archive/2026/05/24/SESSION_NOTES.md`.
+ship cross-arch `.s` listings (`asm-out/<arch>/<demo>.s`) built at image time. A smaller
+open item (GFDL license-text cleanup) is recorded in the archived
+`tasks/archive/2026/05/24/SESSION_NOTES.md`. The 2026-12-21 review against upstream is
+`tasks/archive/2026/12/21/sphinx-port-review.md`.
 
 > Note: this repo's `entrypoint/` is the *origin* of the docs-build entrypoint that
 > was mistakenly copied into gltron — keep that in mind if syncing scripts between

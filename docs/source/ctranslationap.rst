@@ -12,12 +12,22 @@
 C Idioms in Assembly Language
 =============================
 
+.. index::
+   single: C programming language
+
 This appendix is for C programmers learning assembly language. It is
 meant to give a general idea about how C constructs can be implemented
 in assembly language.
 
 If Statement
 ------------
+
+.. index::
+   single: if statement
+   single: condition
+   single: true branch
+   single: false branch
+   single: block structured language
 
 In C, an if statement consists of three parts - the condition, the true
 branch, and the false branch. However, since assembly language is not a
@@ -70,10 +80,17 @@ As you can see, since assembly language is linear, the blocks have to
 jump around each other. Recovergence is handled by the programmer, not
 the system.
 
+.. index::
+   single: case statement
+
 A case statement is written just like a sequence of if statements.
 
 Function Call
 -------------
+
+.. index::
+   single: function call
+   single: call
 
 A function call in assembly language simply requires pushing the
 arguments to the function onto the stack in *reverse* order, and issuing
@@ -106,10 +123,19 @@ In assembly language, this would be rendered as:
 Variables and Assignment
 ------------------------
 
+.. index::
+   single: global variables
+   single: static variables
+   single: local variables
+
 Global and static variables are declared using ``.data`` or ``.bss``
 entries. Local variables are declared by reserving space on the stack at
 the beginning of the function. This space is given back at the end of
 the function.
+
+.. index::
+   single: direct addressing mode
+   single: base pointer addressing mode
 
 Interestingly, global variables are accessed differently than local
 variables in assembly language. Global variables are accessed using
@@ -153,10 +179,16 @@ This would be rendered in assembly language as:
        popl  %ebp
        ret
 
+.. index::
+   single: physical memory
+
 What may not be obvious is that accessing the global variable takes
 fewer machine cycles than accessing the local variable. However, that
 may not matter because the stack is more likely to be in physical memory
 (instead of swap) than the global variable is.
+
+.. index::
+   single: volatile
 
 Also note that in the C programming language, after the compiler loads a
 value into a register, that value will likely stay in that register
@@ -174,6 +206,10 @@ hardware may be modifying the value while your function is running.
 
 Loops
 -----
+
+.. index::
+   single: loops
+   single: while loop
 
 Loops work a lot like if statements in assembly language - the blocks
 are formed by jumping around. In C, a while loop consists of a loop
@@ -211,6 +247,9 @@ This can be rendered in assembly language like this:
    loop_end:
        #Finished looping
 
+.. index::
+   single: loop
+
 The x86 assembly language has some direct support for looping as well.
 The %ecx register can be used as a counter that *ends*
 with zero. The ``loop`` instruction will decrement %ecx and
@@ -246,12 +285,18 @@ counting backwards to zero*. If you need to count forwards or use
 another ending number, you should use the loop form which does not
 include the ``loop`` instruction.
 
+.. index::
+   single: rep
+
 For really tight loops of character string operations, there is also the
 ``rep`` instruction, but we will leave learning about that as an
 exercise to the reader.
 
 Structs
 -------
+
+.. index::
+   single: structs
 
 Structs are simply descriptions of memory blocks. For example, in C you
 can say:
@@ -263,6 +308,9 @@ can say:
        char lastname[40];
        int age;
    };
+
+.. index::
+   single: .equ
 
 This doesn't do anything by itself, except give you ways of
 intelligently using 84 bytes of data. You can do basically the same
@@ -308,6 +356,9 @@ In assembly language you would have:
        popl %ebp
        ret
 
+.. index::
+   single: base pointer addressing mode
+
 To access structure members, you just have to use base pointer
 addressing with the offsets defined above. For example, in C you could
 set the person's age like this:
@@ -324,6 +375,10 @@ In assembly language it would look like this:
 
 Pointers
 --------
+
+.. index::
+   single: pointers
+   single: address
 
 Pointers are very easy. Remember, pointers are simply the address that a
 value resides at. Let's start by taking a look at global variables. For
@@ -353,9 +408,15 @@ Taking the address of this data in assembly language:
 
        movl $global_data, %eax
 
+.. index::
+   single: immediate mode addressing
+
 You see, with assembly language, you are almost always accessing memory
 through pointers. That's what direct addressing is. To get the pointer
 itself, you just have to go with immediate mode addressing.
+
+.. index::
+   single: local variables
 
 Local variables are a little more difficult, but not much. Here is how
 you take the address of a local variable in C:
@@ -404,6 +465,10 @@ The same code in assembly language:
        popl %ebp
        ret
 
+.. index::
+   single: leal
+   single: effective address
+
 As you can see, to take the address of a local variable, the address has
 to be computed the same way the computer computes the addresses in base
 pointer addressing. There is an easier way - the processor provides the
@@ -417,12 +482,18 @@ you want. So, we could just say:
        leal A_VAR(%ebp), %eax
        movl %eax, B_VAR(%ebp)
 
+.. index::
+   single: indirect addressing mode
+
 It's the same number of lines, but a little cleaner. Then, to use this
 value, you simply have to move it to a general-purpose register and use
 indirect addressing, as shown in the example above.
 
 Getting GCC to Help
 -------------------
+
+.. index::
+   single: GCC
 
 One of the nice things about GCC is its ability to spit out assembly
 language code. To convert a C language file to assembly, you can simply
@@ -444,6 +515,9 @@ for local variables than we do, and then AND's %esp [1]_
 This is to increase memory and cache efficiency by double-word
 aligning variables.
 
+.. index::
+   single: ret
+
 Finally, at the end of functions, we usually do the following
 instructions to clean up the stack before issuing a ``ret``
 instruction:
@@ -452,6 +526,9 @@ instruction:
 
        movl %ebp, %esp
        popl %ebp
+
+.. index::
+   single: leave
 
 However, GCC output will usually just include the instruction
 ``leave``. This instruction is simply the combination of the above

@@ -13,6 +13,10 @@
 Reading and Writing Simple Records
 ==================================
 
+.. index::
+   single: persistent
+   single: unstructured data
+
 As mentioned in :ref:`filesch`, many applications deal with data
 that is *persistent* - meaning that the data lives longer than the
 program by being stored on disk in files. You can shut down the program
@@ -23,6 +27,12 @@ It just dealt with text files that were entered by a person. The
 contents of the files weren't usable by a program because a program
 can't interpret what the user is trying to say in random text.
 
+.. index::
+   single: structured data
+   single: fields
+   single: records
+   single: database
+
 Structured data, on the other hand, is what computers excel at handling.
 Structured data is data that is divided up into fields and records. For
 the most part, the fields and records are fixed-length. Because the data
@@ -30,6 +40,9 @@ is divided into fixed-length records and fixed-format fields, the
 computer can interpret the data. Structured data can contain
 variable-length fields, but at that point you are usually better off
 with a database.  [1]_
+
+.. index::
+   single: records
 
 This chapter deals with reading and writing simple fixed-length records.
 Let's say we wanted to store some basic information about people we
@@ -49,6 +62,10 @@ simply a numeric field, using a standard 4-byte word (we could just use
 a single byte for this, but keeping it at a word makes it easier to
 process).
 
+.. index::
+   single: offsets
+   single: base pointer addressing mode
+
 In programming, you often have certain definitions that you will use
 over and over again within the program, or perhaps within several
 programs. It is good to separate these out into files that are simply
@@ -66,6 +83,9 @@ structure. Put them in a file named ``record-def.s``:
    :lineno-match:
    :caption: src/record-def.s
 
+
+.. index::
+   single: constants
 
 In addition, there are several constants that we have been defining over
 and over in our programs, and it is useful to put them in a file, so
@@ -134,6 +154,12 @@ This program will simply write some hardcoded records to disk. It will:
 
 -  Close the file
 
+.. index::
+   single: .rept
+   single: .endr
+   single: padding
+   single: null
+
 Type the following code into a file called ``write-records.s``:
 
 .. literalinclude:: ../../src/write-records.s
@@ -143,6 +169,9 @@ Type the following code into a file called ``write-records.s``:
    :caption: src/write-records.s
 
 
+.. index::
+   single: .data
+
 This is a fairly simple program. It merely consists of defining the data
 we want to write in the ``.data`` section, and then calling the
 right system calls and function calls to accomplish it. For a refresher
@@ -150,16 +179,31 @@ of all of the system calls used, see :ref:`syscallap`.
 
 You may have noticed the lines:
 
+.. index::
+   single: .include
+
 ::
 
        .include "linux.s"
        .include "record-def.s"
+
+.. index::
+   single: linker
+   single: .globl
+   single: constants
 
 These statements cause the given files to basically be pasted right
 there in the code. You don't need to do this with functions, because the
 linker can take care of combining functions exported with
 ``.globl``. However, constants defined in another file do need to
 be imported in this way.
+
+.. index::
+   single: .rept
+   single: .endr
+   single: pad
+   single: .data
+   single: null characters
 
 Also, you may have noticed the use of a new assembler directive,
 ``.rept``. This directive repeats the contents of the file between
@@ -176,6 +220,9 @@ To build the application, run the commands:
    as -32 write-records.s -o write-records.o
    as -32 write-record.s -o write-record.o
    ld -m elf_i386 write-record.o write-records.o -o write-records
+
+.. index::
+   single: linker
 
 Here we are assembling two files separately, and then combining them
 together using the linker. To run the program, just type the following:
@@ -195,6 +242,10 @@ Reading Records
 Now we will consider the process of reading records. In this program, we
 will read each record and display the first name listed with each
 record.
+
+.. index::
+   single: null characters
+   single: strlen
 
 Since each person's name is a different length, we will need a function
 to count the number of characters we want to write. Since we pad each
@@ -275,6 +326,13 @@ one construct that might be new is the line that says:
 
        pushl  $RECORD_FIRSTNAME + record_buffer
 
+.. index::
+   single: constants
+   single: .equ
+   single: assembler
+   single: address
+   single: immediate mode addressing
+
 It looks like we are combining and add instruction with a push
 instruction, but we are not. You see, both ``RECORD_FIRSTNAME`` and
 ``record_buffer`` are constants. The first is a direct constant, created
@@ -284,6 +342,9 @@ being the address that the data that follows it will start at). Since
 they are both constants that the assembler knows, it is able to add them
 together while it is assembling your program, so the whole instruction
 is a single immediate-mode push of a single constant.
+
+.. index::
+   single: constants
 
 The ``RECORD_FIRSTNAME`` constant is the number of bytes after the
 beginning of a record before we hit the first name. ``record_buffer`` is

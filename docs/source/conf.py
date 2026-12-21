@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'Programming From The Ground Up'
-copyright = '2025, Jonathan Bartlett'
+copyright = '2004, Jonathan Bartlett; 2025, 2026, William Emerison Six'
 author = 'Jonathan Bartlett'
 release = '0.0.1'
 version = release  # required non-empty for EPUB3 builds
@@ -40,3 +40,20 @@ highlight_language = 'none'
 
 html_theme = "furo"
 html_static_path = ['_static']
+
+
+# -- Options for LaTeX output ------------------------------------------------
+# The appendices, in upstream's order (upstreamSource/ProgrammingGroundUp.xml);
+# the LaTeX builder letters them A to I.  index.rst lists them in an HTML-only
+# toctree, so the PDF does not also number them as chapters.
+latex_appendices = [
+    'guiap',
+    'instructionsap',
+    'syscallap',
+    'asciiap',
+    'ctranslationap',
+    'gdbap',
+    'historyap',
+    'fdlap',
+    'dedicationap',
+]

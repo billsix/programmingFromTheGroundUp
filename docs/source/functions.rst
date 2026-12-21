@@ -28,6 +28,9 @@ other through well-defined interfaces. This way, each piece can be
 developed and tested independently of the others, making it easier for
 multiple programmers to work on the project.
 
+.. index::
+   single: functions
+
 Programmers use *functions* to break their programs into pieces which
 can be independently developed and tested. Functions are units of code
 that do a defined piece of work on specified types of data. For example,
@@ -37,6 +40,9 @@ key. The data the function uses would probably be the key press itself
 and the document the user currently has open. The function would then
 modify the document according to the key press it was told about.
 
+.. index::
+   single: parameters
+
 The data items a function is given to process are called its
 *parameters*. In the word processing example, the key which was pressed
 and the document would be considered parameters to the
@@ -45,6 +51,11 @@ processing expectations of a function (what it is expected to do with
 the parameters) are called the function's interface. Much care goes into
 designing function interfaces, because if they are called from many
 places within a project, it is difficult to change them if necessary.
+
+.. index::
+   single: primitive functions
+   single: primitives
+   single: system calls
 
 A typical program is composed of hundreds or thousands of functions,
 each with a small, well-defined task to perform. However, ultimately
@@ -70,6 +81,18 @@ How Functions Work
 ------------------
 
 Functions are composed of several different pieces:
+
+.. index::
+   single: symbol
+   single: labels
+   single: parameters
+   single: local variables
+   single: static variables
+   single: return address
+   single: call
+   single: ret
+   single: return value
+   single: global variables
 
 function name
    A function's name is a symbol that represents the address where the
@@ -129,11 +152,17 @@ return value
 These pieces are present in most programming languages. How you specify
 each piece is different in each one, however.
 
+.. index::
+   single: calling conventions
+
 The way that the variables are stored and the parameters and return
 values are transferred by the computer varies from language to language
 as well. This variance is known as a language's *calling convention*,
 because it describes how functions expect to get and receive data when
 they are called. [3]_
+
+.. index::
+   single: C programming language
 
 Assembly language can use any calling convention it wants to. You can
 even make one up yourself. However, if you want to interoperate with
@@ -147,6 +176,9 @@ because it is the standard for Linux platforms.
 Assembly-Language Functions using the C Calling Convention
 ----------------------------------------------------------
 
+.. index::
+   single: stack
+
 You cannot write assembly-language functions without understanding how
 the computer's *stack* works. Each computer program that runs uses a
 region of memory called the stack to enable functions to work properly.
@@ -154,6 +186,12 @@ Think of a stack as a pile of papers on your desk which can be added to
 indefinitely. You generally keep the things that you are working on
 toward the top, and you take things off as you are finished working with
 them.
+
+.. index::
+   single: stack
+   single: pushl
+   single: stack memory
+   single: popl
 
 Your computer has a stack, too. The computer's stack lives at the very
 top addresses of memory. You can push values onto the top of the stack
@@ -169,6 +207,10 @@ remember it's at the bottom of the stack's memory. You can also pop
 values off the top using an instruction called ``popl``. This
 removes the top value from the stack and places it into a register or
 memory location of your choosing..
+
+.. index::
+   single: stack register
+   single: pointer
 
 When we push a value onto the stack, the top of the stack moves to
 accommodate the additional value. We can actually continually push values
@@ -188,6 +230,9 @@ each take one operand - the register to push onto the stack for
 ``pushl``, or receive the data that is popped off the stack for
 ``popl``.
 
+.. index::
+   single: indirect addressing mode
+
 If we simply want to access the value on the top of the stack without
 removing it, we can simply use the %esp register in
 indirect addressing mode. For example, the following code moves whatever
@@ -203,6 +248,9 @@ If we were to just do this:
 
    movl %esp, %eax
 
+.. index::
+   single: indirect addressing mode
+
 then %eax would just hold the pointer to the top of the stack
 rather than the value at the top. Putting %esp in parenthesis
 causes the computer to go to indirect addressing mode, and therefore we
@@ -214,13 +262,27 @@ instruction:
 
    movl 4(%esp), %eax
 
+.. index::
+   single: base pointer addressing mode
+
 This instruction uses the base pointer addressing mode (see
 :ref:`dataaccessingmethods`) which simply adds 4 to
 %esp before looking up the value being pointed to.
 
+.. index::
+   single: C language calling convention
+
 In the C language calling convention, the stack is the key element for
 implementing a function's local variables, parameters, and return
 address.
+
+.. index::
+   single: functions
+   single: parameters
+   single: call
+   single: return address
+   single: stack
+   single: instruction pointer
 
 Before executing a function, a program pushes all of the parameters for
 the function onto the stack in the reverse order that they are
@@ -244,6 +306,13 @@ Each of the parameters of the function have been pushed onto the stack,
 and finally the return address is there. Now the function itself has
 some work to do.
 
+.. index::
+   single: base pointer register
+   single: special register
+   single: function parameters
+   single: local variables
+   single: stack pointer
+
 The first thing it does is save the current base pointer register,
 %ebp, by doing ``pushl %ebp``. The base pointer is a
 special register used for accessing function parameters and local
@@ -253,6 +322,12 @@ function parameters as fixed indexes from the base pointer. You may
 think that you can use the stack pointer for this. However, during your
 program you may do other things with the stack such as pushing arguments
 to other functions.
+
+.. index::
+   single: stack frame
+   single: parameters
+   single: local variables
+   single: return address
 
 Copying the stack pointer into the base pointer at the beginning of a
 function allows you to always know where your parameters are (and as we
@@ -274,8 +349,15 @@ At this point, the stack looks like this:
    Return Address <--- 4(%ebp)
    Old %ebp       <--- (%esp) and (%ebp)
 
+.. index::
+   single: base pointer addressing mode
+
 As you can see, each parameter can be accessed using base pointer
 addressing mode using the %ebp register.
+
+.. index::
+   single: local variables
+   single: stack pointer
 
 Next, the function reserves space on the stack for any local variables
 it needs. This is done by simply moving the stack pointer out of the
@@ -286,6 +368,9 @@ the space. This is done like this:
 ::
 
    subl $8, %esp
+
+.. index::
+   single: immediate mode addressing
 
 This subtracts 8 from %esp (remember, a word is four bytes
 long). [4]_ This way, we can use the stack for variable storage without
@@ -309,6 +394,12 @@ Now we have two words for local storage. Our stack now looks like this:
    Local Variable 1 <--- -4(%ebp)
    Local Variable 2 <--- -8(%ebp) and (%esp)
 
+.. index::
+   single: base pointer addressing mode
+   single: base pointer register
+   single: static variables
+   single: global variables
+
 So we can now access all of the data we need for this function by using
 base pointer addressing using different offsets from
 %ebp. %ebp was made specifically for
@@ -325,6 +416,11 @@ other languages distinguish them.
 
 When a function is done executing, it does three things:
 
+.. index::
+   single: stack frame
+   single: ret
+   single: instruction pointer
+
 1. It stores its return value in %eax.
 
 2. It resets the stack to what it was when it was called (it gets rid of
@@ -335,6 +431,10 @@ When a function is done executing, it does three things:
    using the ``ret`` instruction, which pops whatever value is at the
    top of the stack, and sets the instruction pointer,
    %eip, to that value.
+
+.. index::
+   single: stack pointer
+   single: base pointer
 
 So, before a function returns control to the code that called it, it
 must restore the previous stack frame. Note also that without doing
@@ -351,12 +451,19 @@ Therefore to return from the function you have to do the following:
    popl %ebp
    ret
 
+.. index::
+   single: local variables
+
 *At this point, you should consider all local variables to be disposed
 of.* The reason is that after you move the stack pointer back, future
 stack pushes will likely overwrite everything you put there. Therefore,
 you should never save the address of a local variable past the life of
 the function it was created in, or else it will be overwritten after the
 life of its stack frame ends.
+
+.. index::
+   single: return value
+   single: stack pointer
 
 Control has now been handed back to the calling code, which can now
 examine %eax for the return value. The calling code also
@@ -366,7 +473,13 @@ number of parameters to %esp using the ``addl``
 instruction, if you don't need the values of the parameters
 anymore). [5]_
 
-.. warning::
+.. admonition:: Destruction of Registers
+   :class: warning
+
+   .. index::
+      single: functions
+      single: registers
+      single: stack
 
    When you call a function, you should assume that everything currently
    in your registers will be wiped out. The only register that is
@@ -388,6 +501,9 @@ anymore). [5]_
 
    Note that in Linux assembly language, functions are
 
+   .. index::
+      single: calling conventions
+
    Other languages' calling conventions may be different. For example,
    other calling conventions may place the burden on the function to
    save any registers it uses. Be sure to check to make sure the calling
@@ -395,18 +511,27 @@ anymore). [5]_
    languages. Or in the case of assembly language, be sure you know how
    to call the other language's functions.
 
-.. note::
+.. admonition:: Extended Specification
+   :class: note
+
+   .. index::
+      single: calling convention
+      single: ABI
+      single: Application Binary Interface
 
    Details of the C language calling convention (also known as the ABI,
    or Application Binary Interface) is available online. We have
    oversimplified and left out several important pieces to make this
    simpler for new programmers. For full details, you should check out
    the documents available at http://www.linuxbase.org/spec/refspecs/
-   Specifically, you should look for the System V Application Binary
-   Interface - Intel386 Architecture Processor Supplement.
+   Specifically, you should look for the *System V Application Binary
+   Interface - Intel386 Architecture Processor Supplement*.
 
 A Function Example
 ------------------
+
+.. index::
+   single: function call
 
 Let's take a look at how a function call works in a real program. The
 function we are going to write is the ``power`` function. We will give
@@ -449,6 +574,10 @@ what will be in %eax at the end.
 
 We then have the following line:
 
+.. index::
+   single: .type
+   single: @functions
+
 ::
 
        .type power,@function
@@ -462,6 +591,10 @@ After that, we define the value of the ``power`` label:
 ::
 
    power:
+
+.. index::
+   single: call
+   single: jmp
 
 As mentioned previously, this defines the symbol ``power`` to be the
 address where the instructions following the label begin. This is how
@@ -488,6 +621,11 @@ At this point, our stack looks like this:
    Old %ebp       <--- (%ebp)
    Current result <--- -4(%ebp) and (%esp)
 
+.. index::
+   single: local variables
+   single: pointer
+   single: register
+
 Although we could use a register for temporary storage, this program
 uses a local variable in order to show how to set it up. Often times
 there just aren't enough registers to store everything, so you have to
@@ -502,6 +640,10 @@ value (stored in -4(%ebp)). It also has the power stored in %ecx
 It then continually multiplies the current value by the multiplier,
 decreases the power, and leaves the loop if the power (in %ecx)
 gets down to 1.
+
+.. index::
+   single: imull
+   single: decl
 
 By now, you should be able to go through the program without help. The
 only things you should need to know is that ``imull`` does integer
@@ -520,6 +662,11 @@ what the values are in each register.
 
 Recursive Functions
 -------------------
+
+.. index::
+   single: recursive
+   single: functions
+   single: base case
 
 The next program will stretch your brains even more. The program will
 compute the *factorial* of a number. A factorial is the product of a
@@ -548,6 +695,10 @@ want the code to look like for our factorial function:
 
 4. Otherwise, the answer is the number times the factorial of the number
    minus one
+
+.. index::
+   single: local variables
+   single: stack frame
 
 This would be problematic if we didn't have local variables. In other
 programs, storing values in global variables worked fine. However,
@@ -587,12 +738,19 @@ through it a line at a time to see what is happening.
        pushl $4
        call factorial
 
+.. index::
+   single: parameters
+
 Okay, this program is intended to compute the factorial of the number 4.
 When programming functions, you are supposed to put the parameters of
 the function on the top of the stack right before you call it. Remember,
 a function's *parameters* are the data that you want the function to
 work with. In this case, the factorial function takes 1 parameter - the
 number you want the factorial of.
+
+.. index::
+   single: pushl
+   single: call
 
 The ``pushl`` instruction puts the given value at the top of the
 stack. The ``call`` instruction then makes the function call.
@@ -612,6 +770,9 @@ instruction moves the stack pointer back to where it was before we
 pushed the ``$4`` onto the stack. You should always clean up your stack
 parameters after a function call returns.
 
+.. index::
+   single: return value
+
 The next instruction moves %eax to %ebx. What's in
 %eax? It is ``factorial``'s return value. In our case,
 it is the value of the factorial function. With 4 as our parameter, 24
@@ -622,6 +783,9 @@ status be stored in %ebx, not %eax, so we have
 to move it. Then we do the standard exit system call.
 
 The nice thing about function calls is that:
+
+.. index::
+   single: call
 
 -  Other programmers don't have to know anything about them except its
    arguments to use them.
@@ -648,6 +812,9 @@ Before the function starts, we have this directive:
        .type factorial,@function
    factorial:
 
+.. index::
+   single: .type
+
 The ``.type`` directive tells the linker that ``factorial`` is a
 function. This isn't really needed unless we were using ``factorial`` in
 other programs. We have included it for completeness. The line that says
@@ -662,6 +829,9 @@ The first real instructions of the function are:
        pushl %ebp
        movl  %esp, %ebp
 
+.. index::
+   single: stack frame
+
 As shown in the previous program, this creates the stack frame for this
 function. These two lines will be the way you should start every
 function.
@@ -672,6 +842,10 @@ The next instruction is this:
 
        movl  8(%ebp), %eax
 
+.. index::
+   single: base pointer addressing mode
+   single: parameter
+
 This uses base pointer addressing to move the first parameter of the
 function into %eax. Remember, ``(%ebp)`` has the old
 %ebp, ``4(%ebp)`` has the return address, and ``8(%ebp)`` is the
@@ -680,6 +854,9 @@ will be the value 4 on the first call, since that was what we pushed on
 the stack before calling the function the first time (with
 ``pushl $4``). As this function calls itself, it will have other values,
 too.
+
+.. index::
+   single: return values
 
 Next, we check to see if we've hit our base case (a parameter of 1). If
 so, we jump to the instruction at the label ``end_factorial``, where it
@@ -699,6 +876,10 @@ we decrease %eax by one:
 ::
 
        decl %eax
+
+.. index::
+   single: decl
+   single: incl
 
 ``decl`` stands for decrement. It subtracts 1 from the given
 register or memory location (%eax in our case). ``incl`` is
@@ -731,6 +912,9 @@ with %eax. This is done with this instruction:
 
        imull %ebx, %eax
 
+.. index::
+   single: return value
+
 This also stores the result in %eax, which is exactly where we
 want the return value for the function to be! Since the return value is
 in place we just need to leave the function. If you remember, at the
@@ -750,6 +934,9 @@ Now we're already to return, so we issue the following command
 ::
 
        ret
+
+.. index::
+   single: call
 
 This pops the top value off of the stack, and then jumps to it. If you
 remember our discussion about ``call``, we said that ``call`` first
