@@ -1,0 +1,49 @@
+# Release on a version tag: build the image and push it to ghcr.io, build the
+# book (PDF, EPUB, HTML) and attach it to a GitHub Release for the tag.
+#
+# CI is a thin wrapper over make: `make release-artifacts` and `make image-push`
+# do the work and run the same locally.  Only the registry login and creating
+# the Release are GitHub-specific, so only they live here.
+#
+# Cut a release:  git tag v0.0.1 && git push github v0.0.1
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the Release and upload its files
+      packages: write   # push the image to ghcr.io
+    steps:
+      - uses: actions/checkout@v5
+
+      # The runner ships ~30 GB of SDKs this build never uses; the Fedora + TeX
+      # Live image needs the room.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Build the book
+        run: make release-artifacts RELEASE_VERSION=${{ github.ref_name }}
+
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Push the image
+        run: >-
+          make image-push
+          RELEASE_VERSION=${{ github.ref_name }}
+          IMAGE_REF=ghcr.io/${{ github.repository_owner }}/programmingfromthegroundup
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.pdf
+            dist/*.epub
+            dist/*-html.zip

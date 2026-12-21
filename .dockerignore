@@ -1,0 +1,8 @@
+# Only Dockerfile COPY sources belong in the build context.
+.git
+output
+dist
+tasks
+upstreamSource
+programmingfromthegroundup-*.tar
+docs/build

@@ -17,6 +17,18 @@ make BUILD_DOCS=1 USE_GRAPHICS=0 docs
 
 HTML, PDF, and EPUB land under `./output/pgu/`.
 
+## Release
+
+```sh
+git tag v0.0.1 && git push github v0.0.1
+```
+
+`[HOST]` A `v*` tag pushed to GitHub runs `.github/workflows/release.yml`: it pushes the
+image to `ghcr.io/billsix/programmingfromthegroundup` (`:<tag>` and `:latest`) and
+attaches the book's PDF, EPUB and zipped HTML to a GitHub Release. `make
+release-artifacts RELEASE_VERSION=v0.0.1` builds the same three files into `./dist/`
+locally.
+
 ## Development environment
 
 ```sh
