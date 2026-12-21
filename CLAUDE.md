@@ -37,7 +37,10 @@ Fedora-44 + podman family template (`BUILD_DOCS`, `USE_GRAPHICS` build args).
 - `make image` — build the image. Installs a **32-bit multilib** toolchain
   (`glibc-devel.i686`, `libgcc.i686`, …) so i386 binaries build and run on x86-64,
   plus (with `BUILD_DOCS=1`) Sphinx + TeX Live.
-- `make shell` — dev shell (runs `format` first), lands in `/pgu/src`.
+- `make shell` — dev shell (runs `format` first), lands in `/pgu/src`. The whole repo
+  is mounted at `/pgu` over the image's baked copy.
+- `make shell-exec CMD='...'` (or `SCRIPT=<repo-relative path>`) — the batch twin of
+  `shell`: runs from `/pgu`, no terminal, does not build the image.
 - `make docs` / `html` / `pdf` / `epub` — build the book; output under `/output/pgu/`.
 - `make format` — clang-format the C.
 - `make release-artifacts` / `make image-push` — what `.github/workflows/release.yml`

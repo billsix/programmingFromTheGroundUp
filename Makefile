@@ -10,8 +10,14 @@ TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PAT
 
 CONTAINER_CMD ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
 CONTAINER_NAME = programmingfromthegroundup
-FILES_TO_MOUNT = -v ./docs:/pgu/docs:Z \
-                 -v ./src:/pgu/src:Z \
+
+# Extra `podman run` flags. Nested in the runClaudeInContainer sandbox
+# (NESTED_PODMAN=1) cgroups are unavailable, so turn them off there.
+PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),--cgroups=disabled)
+
+# In-container repo mount path (the whole working tree, over the baked copy).
+REPO_MOUNT = /pgu
+FILES_TO_MOUNT = -v $(shell pwd):$(REPO_MOUNT)/:Z \
                  -v ./entrypoint/shell.sh:/usr/local/bin/shell.sh:Z \
                  -v ./entrypoint/format.sh:/usr/local/bin/format.sh:Z \
                  -v ./entrypoint/pdf.sh:/usr/local/bin/pdf.sh:Z \
@@ -46,21 +52,37 @@ image: ## Build podman image to run the examples
                          .
 
 
-.PHONY: shell
-shell: format  ## Get Shell into a ephermeral container made from the image
-	$(CONTAINER_CMD) run -it --rm \
+# --- shell / shell-exec share ONE container invocation, so the two cannot drift.
+SHELL_RUN_FLAGS = \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
 		$(USE_X) \
-		$(WAYLAND_FLAGS_FOR_CONTAINER) \
-		$(CONTAINER_NAME) \
-		/usr/local/bin/shell.sh
+		$(WAYLAND_FLAGS_FOR_CONTAINER)
+
+# shell-exec payload: cd to the repo root (independent of shell.sh's own cd), then
+# run the inline CMD, else the repo-relative SCRIPT. Prefers CMD when both are set.
+SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT))'
+
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent.
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
+.PHONY: shell
+shell: format  ## Get Shell into a ephermeral container made from the image
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh
+
+.PHONY: shell-exec
+shell-exec: ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+	$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."))
+	$(REQUIRE_IMAGE)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /usr/local/bin/shell.sh $(SHELL_EXEC_ARGS)
 
 
 .PHONY: format
 format: image ## Format the C code
-	$(CONTAINER_CMD) run --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -73,7 +95,7 @@ docs: html pdf epub ## Build the book in HTML, PDF, and EPUB form
 
 .PHONY: html
 html: image ## Build the book in HTML form
-	$(CONTAINER_CMD) run --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -82,7 +104,7 @@ html: image ## Build the book in HTML form
 
 .PHONY: pdf
 pdf: image  ## Build the book in PDF form
-	$(CONTAINER_CMD) run --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -91,7 +113,7 @@ pdf: image  ## Build the book in PDF form
 
 .PHONY: epub
 epub: image  ## Build the book in EPUB form
-	$(CONTAINER_CMD) run --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
