@@ -10,5 +10,5 @@ Every Sphinx target in `docs/Makefile` ran
 `inkscape inkscape ndcSpace.svg --export-filename=inkscape ndcSpace.spng`, added with
 the other SVG conversions in `81fafdf` (2025-09-03). No `ndcSpace.svg` exists in this
 book (`docs/source/_static/` has none, and no page uses it); the line came from another
-project's Makefile, and its failure was ignored because it is not the recipe's last
-command. The line was removed.
+project's Makefile. It never stopped a build (the May notes saw it fail without
+failing the build). The line was removed.
