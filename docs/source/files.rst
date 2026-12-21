@@ -627,7 +627,7 @@ Going Further
    display.
 
 .. [4]
-   Maureen Sprankle's Problem Solving and Programming Concepts is an
+   Maureen Sprankle's *Problem Solving and Programming Concepts* is an
    excellent book on the problem-solving process applied to computer
    programming.
 

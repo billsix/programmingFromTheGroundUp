@@ -23,12 +23,12 @@ version to preserve the document's copyright notices and its licence notice.
   commented out upstream ("This could be used elsewhere"), so it is not in the book.
 - `conf.py`: `copyright = '2004, Jonathan Bartlett'` (the HTML footer and the PDF).
 
-## Left for the maintainer
+## The edition's own notice
 
 GFDL section 4 also asks a modified version to add a copyright notice for the
-modifications and to record them in the History section (here
-`docs/source/historyap.rst`). Whether and how to credit this edition's changes is the
-maintainer's call; `docs/PORTING_QA.md` lists what changed.
+modifications and to record them in the History section. The maintainer asked for both
+(William Emerison Six <billsix@gmail.com>, 2026-12-21); they were added in the review's
+second pass (`tasks/archive/2026/12/21/sphinx-port-review.md`).
 
 ## Verification
 

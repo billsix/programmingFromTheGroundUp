@@ -1022,7 +1022,10 @@ Not all processors behave this way. The x86 processor is a
 *little-endian* processor, which means that it stores the "little end",
 or least-significant byte of its words first.
 
-|Register-to-memory transfers on little-endian systems|
+.. figure:: _static/littleendian.png
+   :alt: Register-to-memory transfers on little-endian systems
+
+   *Register-to-memory transfers on little-endian systems*
 
 .. index::
    single: big-endian
@@ -1031,7 +1034,10 @@ Other processors are *big-endian* processors, which means that they
 store the "big end", or most significant byte, of their words first, the
 way we would naturally read a number.
 
-|Register-to-memory transfers on big-endian systems|
+.. figure:: _static/bigendian.png
+   :alt: Register-to-memory transfers on big-endian systems
+
+   *Register-to-memory transfers on big-endian systems*
 
 .. index::
    single: register
@@ -1205,5 +1211,3 @@ Going Further
    significant because it represents the hundreds place, 9 is the next
    most significant, and 4 is the least significant.
 
-.. |Register-to-memory transfers on little-endian systems| image:: _static/littleendian.png
-.. |Register-to-memory transfers on big-endian systems| image:: _static/bigendian.png

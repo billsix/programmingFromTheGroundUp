@@ -96,7 +96,7 @@ that the return values and error codes are also stored in %eax.
      - file descriptor
      - offset
      - mode
-     - Reposition where you are in the given file.  The mode
+     - Repositions where you are in the given file.  The mode
        (called the "whence") should be 0 for absolute
        positioning, and 1 for relative positioning.
    * - 20

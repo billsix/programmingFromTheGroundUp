@@ -289,6 +289,8 @@ This quick-reference table is copyright 2002 Robert M. Dondero, Jr., and
 is used by permission in this book. Parameters listed in brackets are
 optional.
 
+.. rubric:: Common GDB Debugging Commands
+
 .. index::
    single: quit
    single: help

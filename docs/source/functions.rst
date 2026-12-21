@@ -524,8 +524,8 @@ anymore). [5]_
    oversimplified and left out several important pieces to make this
    simpler for new programmers. For full details, you should check out
    the documents available at http://www.linuxbase.org/spec/refspecs/
-   Specifically, you should look for the System V Application Binary
-   Interface - Intel386 Architecture Processor Supplement.
+   Specifically, you should look for the *System V Application Binary
+   Interface - Intel386 Architecture Processor Supplement*.
 
 A Function Example
 ------------------

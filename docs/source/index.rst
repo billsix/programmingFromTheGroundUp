@@ -6,8 +6,10 @@ Programming From The Ground Up
 
 | by Jonathan Bartlett
 | Edited by Dominick Bruno, Jr.
+| Sphinx edition by William Emerison Six
 
-Copyright © 2004 by Jonathan Bartlett
+| Copyright © 2004 by Jonathan Bartlett
+| Copyright © 2025, 2026 by William Emerison Six (Sphinx edition)
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.1 or any
@@ -36,7 +38,9 @@ defined by the GNU Free Documentation License.
 
 .. The notices above are upstream's <bookinfo> (upstreamSource/
    ProgrammingGroundUp.xml), version 1.1, in the order the version 1.0 PDF
-   prints them.  The print edition's ISBN, publisher and cataloging data
+   prints them, with this edition's copyright line second, as the GFDL
+   (section 4) asks of a modified version; historyap.rst records the
+   changes.  The print edition's ISBN, publisher and cataloging data
    are left out, as the PDF leaves them out.
 
 .. The chapters and appendices follow upstream's order

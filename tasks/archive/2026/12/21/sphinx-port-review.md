@@ -21,9 +21,9 @@ the git history to sort intentional changes from port problems.
   C-translation offsets and `&a`); line numbers on the listings (`:lineno-match:` and
   `:linenos:`) and `:language: asm` (`ee64012`); the LLDB section in the GDB appendix
   (`78fc133`).
-- Cross-references, footnotes, emphasis, tables and the five figures match upstream per
-  chapter. Upstream's figures have no captions; its floating-point table is commented
-  out upstream.
+- Cross-references, footnotes and table titles match upstream per chapter; its
+  floating-point table is commented out upstream. (The first pass also said upstream's
+  figures have no captions. That was wrong: see "Second pass".)
 
 ## Port problems found and fixed
 
@@ -49,3 +49,38 @@ repository's `tasks/archive/2026/12/21/pgu-port-review.md`.
   image with `podman run --rm`, not `make html`/`make pdf`: those run an interactive
   aspell pass first, and the repository has no `shell-exec` target. Final build: no
   warning, no unresolved reference.
+
+## Second pass: everything the reader sees
+
+The maintainer asked whether the tables and formatting were really checked
+(William Emerison Six <billsix@gmail.com>, 2026-12-21). They were not: `word_diff.py`
+skipped table bodies and code, and the first pass compared counts. A second script,
+`tasks/adhoc/sphinx-port-review/compare_rendered.py` (deleted with its commit), compared
+each page of the built HTML, all text included, with the XML (code entities expanded),
+and compared the phrases upstream sets in italics or as code with the page's. What was
+left after the intentional changes above, Sphinx's typographic quotes and dashes, and
+cross-reference text, was fixed:
+
+- **Figure captions:** all five figures had lost upstream's caption (they were
+  substitution images). They are `figure`s with the caption in italics.
+- **ASCII table:** the `+` and `-` cells were empty (read as list markers), `&` and `'`
+  shared one cell leaving the `+7` cell empty, and `"` and `'` came out as curly quotes.
+- **Book titles:** 45 `<citetitle>`s (the reading lists in "Moving On from Here", and
+  one each in "Dealing with Files", "All About Functions" and the instructions
+  appendix) had lost their italics.
+- **A footnote** in "Your First Programs" printed its code markup literally
+  ("letter ``e``?").
+- **The GDB quick-reference** had lost its title, "Common GDB Debugging Commands" (a
+  rubric above its tables).
+- **Wording:** the `lseek` row said "Reposition" (from `78fc133`; upstream
+  "Repositions"), and the licence's addendum template had lost its "©".
+
+The table cells of the instruction, system-call and GDB appendices matched upstream
+word for word.
+
+## This edition's copyright line and history entry
+
+The maintainer asked for them (2026-12-21; the GFDL, section 4, asks a modified version
+for both): `docs/source/index.rst` has "Copyright © 2025, 2026 by William Emerison Six
+(Sphinx edition)" after the original's line, `conf.py` both, and
+`docs/source/historyap.rst` an entry listing the edition's changes.

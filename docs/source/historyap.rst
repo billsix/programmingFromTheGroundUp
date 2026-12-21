@@ -35,3 +35,13 @@ Document History
 -  04/18/2004 - Version 1.1 - Lots of minor updates based on reader
    comments.  Made cleared distinction between dynamic and shared
    libraries.
+-  2025-2026 - Sphinx edition (William Emerison Six) - Converted the
+   DocBook source to reStructuredText for Sphinx (HTML, PDF and EPUB),
+   with the book built in a container.  The build commands assemble and
+   link the 32-bit examples on 64-bit systems (``--32``,
+   ``-m elf_i386``); the C example uses the standard ``main`` signature
+   and ``<stdio.h>``; the Python example uses Python 3; the GNOME
+   example in C uses GTK 4.  Corrected errors in several code
+   fragments in the text, and spelling throughout.  Added an LLDB
+   quick-reference to the GDB appendix, and C versions of the example
+   programs that compile to several processors' assembly language.

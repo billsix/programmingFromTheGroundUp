@@ -1130,7 +1130,10 @@ will corrupt any value that was formerly in %eax. Basically,
 it's wise to only use a register for either a byte or a word, but never
 both at the same time.
 
-|Layout of the %eax register|
+.. figure:: _static/registerdescription.png
+   :alt: Layout of the %eax register
+
+   *Layout of the %eax register*
 
 For a more comprehensive list of instructions, see
 :ref:`instructionsappendix`.
@@ -1239,7 +1242,7 @@ Going Further
 
 .. [5]
    You may be wondering, *why do all of these registers begin with the
-   letter ``e``?* The reason is that early generations of x86 processors
+   letter* ``e``\ *?* The reason is that early generations of x86 processors
    were 16 bits rather than 32 bits. Therefore, the registers were only
    half the length they are now. In later generations of x86 processors,
    the size of the registers doubled. They kept the old names to refer
@@ -1317,4 +1320,3 @@ Going Further
    the basic idea. For more information on this topic, see
    :ref:`countingchapter`.
 
-.. |Layout of the %eax register| image:: _static/registerdescription.png

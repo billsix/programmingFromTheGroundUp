@@ -167,7 +167,10 @@ happen if you try to access data before the beginning of your program,
 the *system break* (also called the *current break* or just the
 *break*).
 
-|Memory Layout of a Linux Program at Startup|
+.. figure:: _static/memorylayout.png
+   :alt: Memory Layout of a Linux Program at Startup
+
+   *Memory Layout of a Linux Program at Startup*
 
 Every Memory Address is a Lie
 -----------------------------
@@ -1032,4 +1035,3 @@ Going Further
    doesn't have to always be interrupting your programs to retrieve
    pages off the disk.
 
-.. |Memory Layout of a Linux Program at Startup| image:: _static/memorylayout.png
