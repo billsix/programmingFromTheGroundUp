@@ -1,2 +1,13 @@
 # exported OCI image tars (make image-export) — large, never commit
 programmingfromthegroundup-*.tar
+dist/
+output/
+docs/build/
+# rendered from the SVGs of the same name by entrypoint/build-book.sh
+docs/source/_static/PGUFrontCover.png
+docs/source/_static/bigendian.png
+docs/source/_static/littleendian.png
+docs/source/_static/mailbox.png
+docs/source/_static/memory.png
+docs/source/_static/memorypages.png
+docs/source/_static/registerdescription.png

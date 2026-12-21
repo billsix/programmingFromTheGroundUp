@@ -8,7 +8,7 @@ TMUX_REAL_PATH := $(shell readlink -f $(TMUX_FILE))
 TMUX_MOUNT := $(shell if [ -f $(TMUX_REAL_PATH) ]; then echo "-v $(TMUX_REAL_PATH):/root/.tmux.conf:Z" ; fi)
 
 
-CONTAINER_CMD = podman
+CONTAINER_CMD ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
 CONTAINER_NAME = programmingfromthegroundup
 FILES_TO_MOUNT = -v ./docs:/pgu/docs:Z \
                  -v ./src:/pgu/src:Z \
@@ -17,6 +17,7 @@ FILES_TO_MOUNT = -v ./docs:/pgu/docs:Z \
                  -v ./entrypoint/pdf.sh:/usr/local/bin/pdf.sh:Z \
                  -v ./entrypoint/epub.sh:/usr/local/bin/epub.sh:Z \
                  -v ./entrypoint/html.sh:/usr/local/bin/html.sh:Z \
+                 -v ./entrypoint/build-book.sh:/usr/local/bin/build-book.sh:Z \
                  -v ./entrypoint/dotfiles/.extrabashrc:/root/.extrabashrc:Z \
                  $(TMUX_MOUNT)
 
@@ -59,7 +60,7 @@ shell: format  ## Get Shell into a ephermeral container made from the image
 
 .PHONY: format
 format: image ## Format the C code
-	$(CONTAINER_CMD) run -it --rm \
+	$(CONTAINER_CMD) run --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -72,7 +73,7 @@ docs: html pdf epub ## Build the book in HTML, PDF, and EPUB form
 
 .PHONY: html
 html: image ## Build the book in HTML form
-	$(CONTAINER_CMD) run -it --rm \
+	$(CONTAINER_CMD) run --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -81,7 +82,7 @@ html: image ## Build the book in HTML form
 
 .PHONY: pdf
 pdf: image  ## Build the book in PDF form
-	$(CONTAINER_CMD) run -it --rm \
+	$(CONTAINER_CMD) run --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -90,7 +91,7 @@ pdf: image  ## Build the book in PDF form
 
 .PHONY: epub
 epub: image  ## Build the book in EPUB form
-	$(CONTAINER_CMD) run -it --rm \
+	$(CONTAINER_CMD) run --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(OUTPUT_DIR_TO_MOUNT) \
@@ -98,6 +99,37 @@ epub: image  ## Build the book in EPUB form
 		/usr/local/bin/epub.sh
 
 
+
+# --- Release (.github/workflows/release.yml runs these on a v* tag) ----------
+# The workflow logs in to the registry and creates the GitHub Release; building
+# the image, the book and the release files is here, so it runs the same locally:
+#   make release-artifacts RELEASE_VERSION=v0.0.1
+RELEASE_VERSION ?= $(shell git describe --tags --always --dirty)
+DIST_DIR ?= dist
+IMAGE_REF ?= ghcr.io/billsix/$(CONTAINER_NAME)
+RELEASE_BASE = $(DIST_DIR)/$(CONTAINER_NAME)-$(RELEASE_VERSION)
+
+.PHONY: release-artifacts
+release-artifacts: docs ## (CI) the book's PDF, EPUB and zipped HTML in $(DIST_DIR)
+	mkdir -p $(DIST_DIR)
+	@test -f output/pgu/pdf/$(CONTAINER_NAME).pdf \
+		|| { echo "missing output/pgu/pdf/$(CONTAINER_NAME).pdf"; exit 1; }
+	cp output/pgu/pdf/$(CONTAINER_NAME).pdf $(RELEASE_BASE).pdf
+	@epub=$$(ls output/pgu/epub/*.epub 2>/dev/null | head -1); \
+		test -n "$$epub" || { echo "missing output/pgu/epub/*.epub"; exit 1; }; \
+		cp "$$epub" $(RELEASE_BASE).epub
+	@test -f output/pgu/html/index.html \
+		|| { echo "missing output/pgu/html/index.html"; exit 1; }
+	rm -f $(RELEASE_BASE)-html.zip
+	cd output/pgu && zip -r -q -X $(abspath $(RELEASE_BASE))-html.zip html
+	ls -l $(DIST_DIR)
+
+.PHONY: image-push
+image-push: image ## (CI) tag the image $(IMAGE_REF):$(RELEASE_VERSION) and :latest, push both (log in first)
+	$(CONTAINER_CMD) tag $(CONTAINER_NAME) $(IMAGE_REF):$(RELEASE_VERSION)
+	$(CONTAINER_CMD) tag $(CONTAINER_NAME) $(IMAGE_REF):latest
+	$(CONTAINER_CMD) push $(IMAGE_REF):$(RELEASE_VERSION)
+	$(CONTAINER_CMD) push $(IMAGE_REF):latest
 
 .PHONY: image-export
 image-export: ## export the OCI image to a timestamped tar in the repo root
