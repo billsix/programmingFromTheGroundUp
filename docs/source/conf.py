@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'Programming From The Ground Up'
-copyright = '2025, Jonathan Bartlett'
+copyright = '2004, Jonathan Bartlett'
 author = 'Jonathan Bartlett'
 release = '0.0.1'
 version = release  # required non-empty for EPUB3 builds
