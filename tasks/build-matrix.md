@@ -149,7 +149,8 @@ case; extending to per-arch cross packages is small. Trade-off is ~100-200 MB of
 glibc headers across all 5 arches; that's still less than `lld+llvm` would have been if
 we were also linking.
 
-Fedora packages to install (verify names against Fedora 44):
+Fedora packages to install (verify names against Fedora 45, the image's base since
+2026-12-21):
 
 ```
 glibc-headers-x86_64
