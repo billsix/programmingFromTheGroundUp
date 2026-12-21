@@ -13,6 +13,9 @@ Introduction
 Welcome to Programming
 ----------------------
 
+.. index::
+   single: programming
+
 I love programming. I enjoy the challenge to not only make a working
 program, but to do so with style. Programming is like poetry. It conveys
 a message, not only to the computer, but to those who modify and use
@@ -99,6 +102,9 @@ responsive mailing list available.
 Your Tools
 ----------
 
+.. index::
+   single: GNU/Linux
+
 This book teaches assembly language for x86 processors and the GNU/Linux
 operating system. Therefore we will be giving all of the examples using
 the GNU/Linux standard GCC tool set. If you are not familiar with
@@ -120,6 +126,9 @@ not work with non-Linux operating systems such as BSD or other systems.
 However, all of the *skills* learned in this book should be easily
 transferable to any other system.
 
+.. index::
+   single: GNU/Linux
+
 If you do not have access to a GNU/Linux machine, you can look for a
 hosting provider who offers a Linux *shell account*, which is a
 command-line only interface to a Linux machine. There are many low-cost
@@ -134,11 +143,19 @@ http://www.chiart.greenend.co.uk/~sgtatham/putty/ because Windows'
 telnet has some weird problems. There are a lot of options for the
 Macintosh, too. NiftyTelnet is my favorite.
 
+.. index::
+   single: GNU/Linux
+   single: Knoppix
+
 If you don't have GNU/Linux and can't find a shell account service, then
 you can download Knoppix from http://www.knoppix.org/ Knoppix is a
 GNU/Linux distribution that boots from CD so that you don't have to
 actually install it. Once you are done using it, you just reboot and
 remove the CD and you are back to your regular operating system.
+
+.. index::
+   single: GNU/Linux
+   single: GCC
 
 So what is GNU/Linux? GNU/Linux is an operating system modeled after
 UNIX. The GNU part comes from the `GNU
@@ -146,6 +163,10 @@ Project <http://www.gnu.org/>`__\  [3]_, which includes most of the
 programs you will run, including the GCC tool set that we will use to
 program with. The GCC tool set contains all of the programs necessary to
 create programs in various computer languages.
+
+.. index::
+   single: Linux
+   single: kernel
 
 Linux is the name of the *kernel*. The kernel is the core part of an
 operating system that keeps track of everything. The kernel is both a
@@ -168,6 +189,9 @@ is currently in focus on the user's display.
 
    Keyboard -> Kernel -> Windowing system -> Application program
 
+.. index::
+   single: kernel
+
 The kernel also controls the flow of information between programs. The
 kernel is a program's gate to the world around it. Every time that data
 moves between processes, the kernel controls the messaging. In our
@@ -179,6 +203,10 @@ each other's data and from accessing files and devices that they don't
 have permission to. It limits the amount of damage a poorly-written
 program can do to other running programs.
 
+.. index::
+   single: kernel
+   single: Linux
+
 In our case, the kernel is Linux. Now, the kernel all by itself won't do
 anything. You can't even boot up a computer with just a kernel. Think of
 the kernel as the water pipes for a house. Without the pipes, the
@@ -187,8 +215,15 @@ faucets. Together, the user applications (from the GNU project and other
 places) and the kernel (Linux) make up the entire operating system,
 GNU/Linux.
 
+.. index::
+   single: machine language
+
 For the most part, this book will be using the computer's low-level
 assembly language. There are essentially three kinds of languages:
+
+.. index::
+   single: high-level languages
+   single: Assembly Language
 
 Machine Language
    This is what the computer actually sees and deals with. Every command

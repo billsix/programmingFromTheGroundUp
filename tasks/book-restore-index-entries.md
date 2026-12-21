@@ -1,41 +1,33 @@
 # Restore the book's index (775 index entries lost in the conversion)
 
-**Status:** in progress (go-ahead William Emerison Six <billsix@gmail.com>, 2026-12-21,
-on branch `sphinx-port-review-2026-12-21`)
-
-**Priority:** 4
-
-**Difficulty:** 5
-
-**Created:** 2026-12-21 (William Emerison Six <billsix@gmail.com>)
+**Completed:** 2026-12-21, on branch `sphinx-port-review-2026-12-21` (go-ahead William
+Emerison Six <billsix@gmail.com>, 2026-12-21).
 
 **Source:** `tasks/sphinx-port-review.md`, finding 4.
 
-## BLUF
+Upstream marks 775 index terms in the book's chapters and appendices (`<indexterm>`;
+version 1.0's history entry says "Added full index", and the upstream PDF ends with
+it). The conversion dropped every one, so the Sphinx book had no index.
 
-Upstream marks 775 index terms (`<indexterm>` in the chapter and appendix XML); version
-1.0's history entry says "Added full index", and the PDF ends with it. The conversion
-dropped every one, so the Sphinx book has no index (the HTML `genindex` page and the
-PDF index are empty). Done means each upstream index term is a `.. index::` entry
-placed before the paragraph that holds it, and the HTML and PDF indexes list them.
+## What was done
 
-## Context
+- `tasks/adhoc/book-restore-index-entries/insert_index.py` aligned each chapter's XML
+  words (with a marker where each term stood; a term inside a footnote counts at the
+  footnote's anchor) with the reStructuredText's words, line by line, and wrote the
+  terms as `.. index::` entries (`single: primary; secondary`) at the start of the
+  block that holds each one: the paragraph; the whole list or definition list, so no
+  list is split; the table or code block's lead-in; a section's body after its title,
+  so no label is separated from its heading. One directive per block; a file that
+  already has an index entry is skipped, so a second run changed nothing.
+- All 775 terms in the 19 chapters and appendices that have any, in 336 directives.
+  The `zone` attribute of the appendix tables' terms (the whole table) became an
+  entry before the table.
+- Terms keep upstream's wording, including its spelling ("persistance").
 
-- An `<indexterm>` has a `<primary>` and optionally a `<secondary>`; some hold
-  `<literal>` or entity text (`FIXMEAMPeax;` is `%eax`).
-- Sphinx: `.. index:: single: primary; secondary` before a paragraph, at the
-  paragraph's indentation; an index entry cannot sit inside a literal block or a table
-  row, so a term there goes before the block.
-- The word-level alignment in `tasks/adhoc/sphinx-port-review/word_diff.py` maps an
-  upstream word to the port's word, so each term's paragraph can be found
-  mechanically.
+## Verification
 
-## Plan
-
-1. `tasks/adhoc/book-restore-index-entries/insert_index.py`: for each chapter, align
-   the XML and reStructuredText words; for each index term, find the port line of the
-   aligned word, walk up to the start of its top-level block, and insert the entries
-   there (several terms of one block in one directive). Idempotent: it does nothing to
-   a block that already has its entries.
-2. Read the diff for a sample of chapters; build; check that the build adds no warning
-   and the index pages list the terms.
+HTML and PDF build with no warning and no unresolved reference; `genindex.html` has 767
+entry links (terms repeated within one block were merged) and the PDF ends with a
+six-page index; no `.. index::` text leaked into a page. A first run split the "flags"
+definition list in `instructionsap.rst` into six lists; the script was changed to treat
+a definition list as one block and re-run on the original files.

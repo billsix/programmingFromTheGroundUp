@@ -35,8 +35,19 @@ value, while the second operand must be a register or memory location.
 Note, however, that in x86 assembly language you cannot have more than
 one operand be a memory location.
 
+.. index::
+   single: flags
+
 In the flags section, it lists the flags in the %eflags
 register affected by the instruction. The following flags are mentioned:
+
+.. index::
+   single: overflow flag
+   single: sign flag
+   single: zero flag
+   single: auxiliary carry flag
+   single: parity flag
+   single: carry flag
 
 O
    Overflow flag. This is set to true if the destination operand was not
@@ -74,6 +85,15 @@ Data Transfer Instructions
 
 These instructions perform little, if any computation. Instead they are
 mostly used for moving data from one place to another.
+
+.. index::
+   single: movl
+   single: movb
+   single: leal
+   single: popl
+   single: %eflags
+   single: pushl
+   single: xchgl
 
 .. table:: Data Transfer Instructions
 
@@ -140,6 +160,24 @@ Integer Instructions
 
 These are basic calculating instructions that operate on signed or
 unsigned integers.
+
+.. index::
+   single: adcl
+   single: addl
+   single: cdq
+   single: %eax
+   single: %edx
+   single: cmpl
+   single: decl
+   single: divl
+   single: idivl
+   single: imull
+   single: incl
+   single: mull
+   single: negl
+   single: two's complement
+   single: sbbl
+   single: subl
 
 .. table:: Integer Instructions
 
@@ -272,6 +310,22 @@ Logic Instructions
 ------------------
 
 These instructions operate on memory as bits instead of words.
+
+.. index::
+   single: andl
+   single: notl
+   single: one's complement
+   single: orl
+   single: rcll
+   single: rcrl
+   single: roll
+   single: rorl
+   single: sall
+   single: sarl
+   single: shll
+   single: shrl
+   single: testl
+   single: xorl
 
 .. table:: Logic Instructions
 
@@ -419,6 +473,14 @@ Flow Control Instructions
 
 These instructions may alter the flow of the program.
 
+.. index::
+   single: call
+   single: int
+   single: Jcc
+   single: %ecx
+   single: jmp
+   single: ret
+
 .. table:: Flow Control Instructions
 
    +-----------------------------+---------------------+----------------+
@@ -528,6 +590,19 @@ These are instructions to the assembler and linker, instead of
 instructions to the processor. These are used to help the assembler put
 your code together properly, and make it easier to use.
 
+.. index::
+   single: .ascii
+   single: .byte
+   single: .endr
+   single: .equ
+   single: .globl
+   single: .include
+   single: .lcomm
+   single: .long
+   single: .rept
+   single: .section
+   single: .type
+
 .. table:: Assembler Directives
 
    +-------------------------------------------------+-------------------+
@@ -606,6 +681,10 @@ your code together properly, and make it easier to use.
 
 Differences in Other Syntaxes and Terminology
 ---------------------------------------------
+
+.. index::
+   single: AT&T syntax
+   single: Intel syntax
 
 The syntax for assembly language used in this book is known at the
 *AT&T* syntax. It is the one supported by the GNU tool chain

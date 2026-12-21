@@ -24,6 +24,9 @@ spent passing data from one library to another.
 The GNOME Libraries
 -------------------
 
+.. index::
+   single: GNOME
+
 The GNOME projects is one of several projects to provide a complete
 desktop to Linux users. The GNOME project includes a panel to hold
 application launchers and mini-applications called applets, several
@@ -76,6 +79,9 @@ To build this application, execute the following commands:
        -o gnome-example
 
 Then type in ``./gnome-example`` to run it.
+
+.. index::
+   single: GUI
 
 This program, like most GUI programs, makes heavy use of passing
 pointers to functions as parameters. In this program you create widgets
@@ -185,6 +191,9 @@ To run it type ``python gnome-example.py``.
 GUI Builders
 ------------
 
+.. index::
+   single: GUI builder
+
 In the previous example, you have created the user-interface for the
 application by calling the create functions for each widget and placing
 it where you wanted it. However, this can be quite burdensome for more
@@ -194,6 +203,10 @@ create your GUI for you. You just have to write the code for the signal
 handlers and for initializing your program. The main GUI builder for
 GNOME applications is called GLADE. GLADE ships with most Linux
 distributions.
+
+.. index::
+   single: Win32
+   single: QT Designer
 
 There are GUI builders for most programming environments. Borland has a
 range of tools that will build GUIs quickly and easily on Linux and

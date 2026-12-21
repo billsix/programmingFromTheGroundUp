@@ -13,6 +13,9 @@
 Optimization
 ============
 
+.. index::
+   single: optimization
+
 Optimization is the process of making your application run more
 effectively. You can optimize for many things - speed, memory space
 usage, disk space usage, etc. This chapter, however, focuses on speed
@@ -46,6 +49,9 @@ priorities:
 -  Everything works as documented
 
 -  The code is written in an modular, easily modifiable form
+
+.. index::
+   single: documentation
 
 Documentation is essential, especially when working in groups. The
 proper functioning of the program is essential. You'll notice
@@ -82,6 +88,10 @@ project that was both correct and efficient.
 Where to Optimize
 -----------------
 
+.. index::
+   single: profiler
+   single: gprof
+
 Once you have determined that you have a performance issue you need to
 determine where in the code the problems occur. You can do this by
 running a *profiler*. A profiler is a program that will let you run your
@@ -105,6 +115,10 @@ are being called and used. The more you know about how and when a
 function is called, the better position you will be in to optimize it
 appropriately.
 
+.. index::
+   single: local optimizations
+   single: global optimizations
+
 There are two main categories of optimization - local optimizations and
 global optimizations. Local optimizations consist of optimizations that
 are either hardware specific - such as the fastest way to perform a
@@ -124,6 +138,22 @@ Local Optimizations
 The following are some well-known methods of optimizing pieces of code.
 When using high level languages, some of these may be done automatically
 by your compiler's optimizer.
+
+.. index::
+   single: caching
+   single: memoizing
+   single: locality of reference
+   single: cache
+   single: physical memory
+   single: registers
+   single: inline functions
+   single: macros
+   single: addressing modes
+   single: immediate mode addressing
+   single: direct addressing mode
+   single: base pointer addressing mode
+   single: indexed indirect addressing mode
+   single: aligned memory
 
 Precomputing Calculations
    Sometimes a function has a limited number of possible inputs and
@@ -234,11 +264,17 @@ circumstances.
 Global Optimization
 -------------------
 
+.. index::
+   single: global optimizations
+
 Global optimization has two goals. The first one is to put your code in
 a form where it is easy to do local optimizations. For example, if you
 have a large procedure that performs several slow, complex calculations,
 you might see if you can break parts of that procedure into their own
 functions where the values can be precomputed or memoized.
+
+.. index::
+   single: stateless functions
 
 Stateless functions (functions that only operate on the parameters that
 were passed to them - i.e. no globals or system calls) are the easiest
@@ -260,6 +296,10 @@ a second, because the database results had been memoized.
 
 Global optimization usually often involves achieving the following
 properties in your functions:
+
+.. index::
+   single: parallelization
+   single: stateless functions
 
 Parallelization
    Parallelization means that your algorithm can effectively be split

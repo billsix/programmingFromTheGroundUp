@@ -43,9 +43,17 @@ we will describe how it works.
    :caption: src/exit.s
 
 
+.. index::
+   single: source code
+   single: assemble
+   single: link
+
 What you have typed in is called the *source code*. Source code is the
 human-readable form of a program. In order to transform it into a
 program that a computer can run, we need to *assemble* and *link* it.
+
+.. index::
+   single: assembly language
 
 The first step is to *assemble* it. Assembling is the process that
 transforms what you typed into instructions for the machine. The machine
@@ -57,6 +65,13 @@ machine-readable one. To assembly the program type in the command
 ::
 
    as --32 exit.s -o exit.o
+
+.. index::
+   single: as
+   single: source file
+   single: object file
+   single: linker
+   single: link
 
 ``as`` is the command which runs the assembler, ``exit.s`` is the source
 file, and ``-o exit.o`` tells the assemble to put its output in the file
@@ -73,6 +88,9 @@ information to enable it to run. To *link* the file, enter the command
 
    ld -m elf_i386 exit.o -o exit
 
+.. index::
+   single: ld
+
 ``ld`` is the command to run the linker, ``exit.o`` is the object file
 we want to link, and ``-o exit`` instructs the linker to output the new
 program into a file called ``exit``. [1]_ If any of these commands
@@ -86,6 +104,11 @@ typing in the command
 
    ./exit
 
+.. index::
+   single: ./
+   single: echo
+   single: $?
+
 The ``./`` is used to tell the computer that the program isn't in one of
 the normal program directories, but is the current directory
 instead [2]_. You'll notice when you type this command, the only thing
@@ -96,6 +119,9 @@ program, if you type in
 ::
 
    echo $?
+
+.. index::
+   single: exit status code
 
 It will say ``0``. What is happening is that every program when it exits
 gives Linux an *exit status code*, which tells it if everything went all
@@ -109,6 +135,9 @@ will look at what each part of the code does.
 
 Outline of an Assembly Language Program
 ---------------------------------------
+
+.. index::
+   single: comments
 
 Take a look at the program we just entered. At the beginning there are
 lots of lines that begin with hashes (``#``). These are *comments*.
@@ -131,6 +160,12 @@ After the comments, the next line says
 
        .section .data
 
+.. index::
+   single: assembler directives
+   single: pseudo-operations
+   single: .section
+   single: data section
+
 Anything starting with a period isn't directly translated into a machine
 instruction. Instead, it's an instruction to the assembler itself. These
 are called *assembler directives* or *pseudo-operations* because they
@@ -143,9 +178,15 @@ in the future will have data.
 
 Right after this you have
 
+.. index::
+   single: .text
+
 ::
 
        .section .text
+
+.. index::
+   single: text section
 
 which starts the text section. The text section of a program is where
 the program instructions live.
@@ -155,6 +196,10 @@ The next instruction is
 ::
 
        .globl _start
+
+.. index::
+   single: _start
+   single: symbol
 
 This instructs the assembler that ``_start`` is important to remember.
 ``_start`` is a *symbol*, which means that it is going to be replaced by
@@ -169,6 +214,10 @@ the addresses in your program! Symbols are used so that the assembler
 and linker can take care of keeping track of addresses, and you can
 concentrate on writing your program.
 
+.. index::
+   single: .globl
+   single: _start
+
 ``.globl`` means that the assembler shouldn't discard this symbol after
 assembly, because the linker will need it. ``_start`` is a special
 symbol that always needs to be marked with ``.globl`` because it marks
@@ -181,6 +230,12 @@ The next line
 ::
 
    _start:
+
+.. index::
+   single: _start
+   single: labels
+   single: symbol
+   single: assembler
 
 *defines* the value of the ``_start`` label. A *label* is a symbol
 followed by a colon. Labels define a symbol's value. When the assembler
@@ -198,6 +253,10 @@ is this:
 
    movl $1, %eax
 
+.. index::
+   single: operands
+   single: movl
+
 When the program runs, this instruction transfers the number ``1`` into
 the %eax register. In assembly language, many instructions have
 *operands*. ``movl`` has two operands - the *source* and the
@@ -206,6 +265,12 @@ destination is the %eax register. Operands can be numbers,
 memory location references, or registers. Different instructions allow
 different types of operands. See :ref:`instructionsappendix` for
 more information on which instructions take which kinds of operands.
+
+.. index::
+   single: addl
+   single: subl
+   single: imull
+   single: idivl
 
 On most instructions which have two operands, the first one is the
 source operand and the second one is the destination. Note that in these
@@ -218,6 +283,9 @@ requires that the dividend be in %eax, and %edx be zero,
 and the quotient is then transferred to %eax and the remainder
 to %edx. However, the divisor can be any register or memory
 location.
+
+.. index::
+   single: general-purpose registers
 
 On x86 processors, there are several general-purpose registers [4]_ (all
 of which can be used with ``movl``):
@@ -233,6 +301,9 @@ of which can be used with ``movl``):
 -  %edi
 
 -  %esi
+
+.. index::
+   single: special-purpose registers
 
 In addition to these general-purpose registers, there are also several
 special-purpose registers, including:
@@ -252,12 +323,22 @@ accessed using the same instructions as general-purpose registers, but
 they have special meanings, special uses, or are simply faster when used
 in a specific way.
 
+.. index::
+   single: movl
+   single: immediate mode addressing
+   single: direct addressing mode
+
 So, the ``movl`` instruction moves the number ``1`` into ``%eax``. The
 dollar-sign in front of the one indicates that we want to use immediate
 mode addressing (refer back to :ref:`dataaccessingmethods`). Without
 the dollar-sign it would do direct addressing, loading whatever number
 is at address ``1``. We want the actual number ``1`` loaded in, so we
 have to use immediate mode.
+
+.. index::
+   single: exit
+   single: system call
+   single: system calls
 
 The reason we are moving the number 1 into %eax is because we
 are preparing to call the Linux Kernel. The number ``1`` is the number
@@ -274,6 +355,9 @@ system calls is not the only use or even the main use of registers. It
 is just the one we are dealing with in this first program. Later
 programs will use registers for regular computation.
 
+.. index::
+   single: parameters
+
 The operating system, however, usually needs more information than just
 which call to make. For example, when dealing with files, the operating
 system needs to know which file you are dealing with, what data you want
@@ -287,6 +371,11 @@ the value you retrieved when you typed ``echo $?``. So, we load
 ::
 
    movl $0, %ebx
+
+.. index::
+   single: registers
+   single: exit
+   single: exit status code
 
 Now, loading registers with these numbers doesn't do anything itself.
 Registers are used for all sorts of things besides system calls. They
@@ -307,6 +396,14 @@ The next instruction is the "magic" one. It looks like this:
 
        int $0x80
 
+.. index::
+   single: int
+   single: interrupts
+   single: 0x80
+   single: hexadecimal
+   single: Linux
+   single: Larry-Boy
+
 The ``int`` stands for *interrupt*. The ``0x80`` is the interrupt
 number to use. [6]_ An *interrupt* interrupts the normal program flow,
 and transfers control from our program to Linux so that it will do a
@@ -321,6 +418,10 @@ the interrupt, then no system call would have been performed.
 .. admonition:: Quick System Call Review
    :class: note
 
+   .. index::
+      single: system calls
+      single: status code
+
    To recap - Operating System features are accessed through system
    calls. These are invoked by setting up the registers in a special way
    and issuing the instruction ``int $0x80``. Linux knows which system
@@ -329,6 +430,10 @@ the interrupt, then no system call would have been performed.
    be stored in the other registers. System call number 1 is the
    ``exit`` system call, which requires the status code to be placed in
    %ebx.
+
+.. index::
+   single: echo
+   single: $?
 
 Now that you've assembled, linked, run, and examined the program, you
 should make some basic edits. Do things like change the number that is
@@ -419,6 +524,9 @@ have the highest value. In that case, it will skip step 6, but come back
 to step 7. In every case except the last one, it will skip step 2. In
 more complicated programs, the skipping around increases dramatically.
 
+.. index::
+   single: flow control
+
 These "if"s are a class of instructions called *flow control*
 instructions, because they tell the computer which steps to follow and
 which paths to take. In the previous program, we did not have any flow
@@ -426,6 +534,10 @@ control instructions, as there was only one possible path to take -
 exit. This program is much more dynamic in that it is directed by data.
 Depending on what data it receives, it will follow different instruction
 paths.
+
+.. index::
+   single: conditional jump
+   single: unconditional jump
 
 In this program, this will be accomplished by two different
 instructions, the conditional jump and the unconditional jump. The
@@ -436,6 +548,11 @@ useless, but it is very necessary since all of the instructions will be
 laid out on a line. If a path needs to converge back to the main path,
 it will have to do this by an unconditional jump. We will see more of
 both of these jumps in the next section.
+
+.. index::
+   single: flow control
+   single: loops
+   single: infinite loop
 
 Another use of flow control is in implementing loops. A loop is a piece
 of program code that is meant to be repeated. In our example, the first
@@ -487,6 +604,9 @@ Now run it, and check its status.
    ./maximum
    echo $?
 
+.. index::
+   single: data section
+
 You'll notice it returns the value ``222``. Let's take a look at the
 program and what it does. If you look in the comments, you'll see that
 the program finds the maximum of a set of numbers (aren't comments
@@ -497,6 +617,10 @@ something in the data section. These lines are the data section:
 
    data_items:                       #These are the data items
            .long 3,67,34,222,45,75,54,34,44,33,22,11,66,0
+
+.. index::
+   single: labels
+   single: .long
 
 Lets look at this. ``data_items`` is a label that refers to the location
 that follows it. Then, there is a directive that starts with
@@ -509,6 +633,17 @@ numbers start during assembly. For example, the instruction
 ``movl data_items, %eax`` would move the value 3 into %eax.
 There are several different types of memory locations other than
 ``.long`` that can be reserved. The main ones are as follows:
+
+.. index::
+   single: .byte
+   single: .int
+   single: .long
+   single: .ascii
+   single: \0
+   single: \n
+   single: newline
+   single: \t
+   single: tab
 
 ``.byte``
    Bytes take up one storage location for each number. They are limited
@@ -560,6 +695,11 @@ Otherwise it would continue processing past the end of the list into the
 data that follows it, and even to locations where we haven't put any
 data.
 
+.. index::
+   single: .globl
+   single: _start
+   single: exit status code
+
 Notice that we don't have a ``.globl`` declaration for
 ``data_items``. This is because we only refer to these locations within
 the program. No other file or program needs to know where they are
@@ -573,6 +713,9 @@ largest allowed exit status. Also notice that if you move the 0 to
 earlier in the list, the rest get ignored. *Remember that any time you
 change the source file, you have to re-assemble and re-link your
 program. Do this now and see the results*.
+
+.. index::
+   single: variables
 
 All right, we've played with the data a little bit. Now let's look at
 the code. In the comments you will notice that we've marked some
@@ -588,6 +731,9 @@ didn't give them a name. In this program, we have several variables:
 
 -  a variable holding the current number being examined
 
+.. index::
+   single: registers
+
 In this case,we have few enough variables that we can hold them all in
 registers. In larger programs, you have to put them in memory, and then
 move them to registers when you are ready to use them. We will discuss
@@ -595,6 +741,9 @@ how to do that later. When people start out programming, they usually
 underestimate the number of variables they will need. People are not
 used to having to think through every detail of a process, and therefore
 leave out needed variables in their first programming attempts.
+
+.. index::
+   single: index
 
 In this program, we are using %ebx as the location of the
 largest item we've found. %edi is used as the *index* to the
@@ -613,6 +762,9 @@ Since we are using ``%edi`` as our index, and we want to start looking
 at the first item, we load ``%edi`` with 0. Now, the next instruction is
 tricky, but crucial to what we're doing. It says:
 
+.. index::
+   single: movl
+
 ::
 
        movl data_items(,%edi,4), %eax
@@ -627,6 +779,9 @@ Now to understand this line, you need to keep several things in mind:
 
 -  ``%edi`` is holding 0 at this point
 
+.. index::
+   single: indexed addressing mode
+
 So, basically what this line does is say, "start at the beginning of
 data_items, and take the first item number (because ``%edi`` is 0), and
 remember that each number takes up four storage locations." Then it
@@ -638,9 +793,15 @@ form is this:
 
    movl  BEGINNINGADDRESS(,%INDEXREGISTER,WORDSIZE)
 
+.. index::
+   single: index register
+
 In our case ``data_items`` was our beginning address, %edi was
 our index register, and 4 was our word size. This topic is discussed
 further in :ref:`movaddrmodes`.
+
+.. index::
+   single: multiplier
 
 If you look at the numbers in ``data_items``, you will see that the
 number 3 is now in %eax. If %edi was set to 1, the
@@ -657,11 +818,17 @@ Let's look at the next line:
 
        movl %eax, %ebx
 
+.. index::
+   single: movl
+
 We have the first item to look at stored in ``%eax``. Since it is the
 first item, we know it's the biggest one we've looked at. We store it in
 ``%ebx``, since that's where we are keeping the largest number found.
 Also, even though ``movl`` stands for *move*, it actually copies the
 value, so ``%eax`` and ``%ebx`` both contain the starting value. [11]_
+
+.. index::
+   single: loop
 
 Now we move into a *loop*. A loop is a segment of your program that
 might run more than once. We have marked the starting location of the
@@ -698,6 +865,11 @@ the end of our loop. Then we have these instructions:
        cmpl $0, %eax
        je loop_exit
 
+.. index::
+   single: cmpl
+   single: status register
+   single: flow control
+
 The ``cmpl`` instruction compares the two values. Here, we are
 comparing the number 0 to the number stored in %eax This compare
 instruction also affects a register not mentioned here, the
@@ -729,6 +901,10 @@ many jump statements that you can use:
    Jump no matter what. This does not need to be preceded by a
    comparison.
 
+.. index::
+   single: _start
+   single: .globl
+
 The complete list is documented in :ref:`instructionsappendix`. In
 this case, we are jumping if %eax holds the value of zero. If
 so, we are done and we go to ``loop_exit``. [13]_
@@ -740,6 +916,10 @@ instructions:
 
        incl %edi
        movl data_items(,%edi,4), %eax
+
+.. index::
+   single: index
+   single: incl
 
 If you remember from our previous discussion, %edi contains the
 index to our list of values in ``data_items``. ``incl`` increments
@@ -766,6 +946,10 @@ that value as the largest one:
 
 which moves the current value into %ebx, which we are using to
 store the current largest value, and starts the loop over again.
+
+.. index::
+   single: system call
+   single: exit status code
 
 Okay, so the loop executes until it reaches a 0, when it jumps to
 ``loop_exit``. This part of the program calls the Linux kernel to exit.
@@ -799,10 +983,16 @@ more clearly what is going on.
 Addressing Modes
 ----------------
 
+.. index::
+   single: addressing modes
+
 In :ref:`dataaccessingmethods` we learned the different types of
 addressing modes available for use in assembly language. This section
 will deal with how those addressing modes are represented in assembly
 language instructions.
+
+.. index::
+   single: memory address
 
 The general form of memory address references is this:
 
@@ -823,6 +1013,16 @@ just substituted with zero in the equation.
 
 All of the addressing modes mentioned in :ref:`dataaccessingmethods`
 except immediate-mode can be represented in this fashion.
+
+.. index::
+   single: direct addressing mode
+   single: indexed addressing mode
+   single: multiplier
+   single: index register
+   single: indirect addressing mode
+   single: base pointer addressing mode
+   single: immediate mode addressing
+   single: register addressing mode
 
 direct addressing mode
    This is done by only using the ``ADDRESS_OR_OFFSET`` portion.
@@ -894,10 +1094,19 @@ register addressing mode
    our examples, register addressing mode was used for the other
    operand.
 
+.. index::
+   single: destination operand
+   single: source operand
+
 These addressing modes are very important, as every memory access will
 use one of these. Every mode except immediate mode can be used as either
 the source or destination operand. Immediate mode can only be a source
 operand.
+
+.. index::
+   single: word
+   single: bytes
+   single: movb
 
 In addition to these modes, there are also different instructions for
 different sizes of values to move. For example, we have been using

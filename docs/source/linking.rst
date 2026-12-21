@@ -20,6 +20,9 @@ programming tasks are usually not very simple. Therefore, we need a way
 to make this process easier on ourselves. There are several ways to do
 this, including:
 
+.. index::
+   single: functions
+
 -  Write code in a high-level language instead of assembly language
 
 -  Have lots of pre-written code that you can cut and paste into your
@@ -41,6 +44,11 @@ suffers from some drawbacks, including:
 
 -  If a bug is found in any of the copied code it has to be fixed in
    every application program.
+
+.. index::
+   single: skeleton code
+   single: shared libraries
+   single: dynamic libraries
 
 Therefore, the second option is usually used sparingly. It is usually
 only used in cases where you copy and paste skeleton code for a specific
@@ -68,6 +76,15 @@ that it creates some dependency problems, including:
 
 These problems are what lead to what is known as "DLL hell". However, it
 is generally assumed that the advantages outweigh the disadvantages.
+
+.. index::
+   single: shared libraries
+   single: dynamic libraries
+   single: shared objects
+   single: dynamic-link libraries
+   single: DLLs
+   single: position-independent code
+   single: PIC
 
 In programming, these shared code files are referred to as *shared
 libraries* , *dynamic libraries* , *shared objects*, *dynamic-link
@@ -100,6 +117,9 @@ That's not too long. However, take a look at how short
 
 It's even shorter!
 
+.. index::
+   single: dynamic libraries
+
 Now, building programs which use dynamic libraries is a little different
 than normal. You can build the first program normally by doing this:
 
@@ -116,6 +136,10 @@ However, in order to build the second program, you have to do this:
    ld -m elf_i386 -dynamic-linker /lib/ld-linux.so.2 \
       -o helloworld-lib helloworld-lib.o -lc
 
+.. index::
+   single: -dynamic-linker
+   single: dynamic linker
+
 Remember, the backslash in the first line simply means that the command
 continues on the next line. The option
 ``-dynamic-linker /lib/ld-linux.so.2`` allows our program
@@ -123,6 +147,10 @@ to be linked to libraries. This builds the executable so that before
 executing, the operating system will load the program
 ``/lib/ld-linux.so.2`` to load in external libraries and link them with
 the program. This program is known as a *dynamic linker*.
+
+.. index::
+   single: printf
+   single: exit
 
 The ``-lc`` option says to link to the ``c`` library, named ``libc.so``
 on GNU/Linux systems. Given a library name, ``c`` in this case (usually
@@ -132,6 +160,11 @@ appends ``.so`` to the end of it to form the library's filename. This
 library contains many functions to automate all types of tasks. The two
 we are using are ``printf``, which prints strings, and
 ``exit``, which exits the program.
+
+.. index::
+   single: dynamic linking
+   single: dynamic linker
+   single: dynamic libraries
 
 Notice that the symbols ``printf`` and ``exit`` are simply referred to
 by name within the program. In previous chapters, the linker would
@@ -150,6 +183,10 @@ program startup time.
 How Dynamic Libraries Work
 --------------------------
 
+.. index::
+   single: statically-linked
+   single: dynamically-linked
+
 In our first programs, all of the code was contained within the source
 file. Such programs are called *statically-linked executables*, because
 they contained all of the necessary functionality for the program that
@@ -162,6 +199,13 @@ we started using dynamic libraries. When you use dynamic libraries, your
 program is then *dynamically-linked*, which means that not all of the
 code needed to run the program is actually contained within the program
 file itself, but in external libraries.
+
+.. index::
+   single: symbols
+   single: /lib/ld-linux.so.2
+   single: dynamic linker
+   single: /etc/ld.so.conf
+   single: LD_LIBRARY_PATH
 
 When we put the ``-lc`` on the command to link the ``helloworld``
 program, it told the linker to use the ``c`` library (``libc.so``) to
@@ -180,6 +224,9 @@ it replaces all instances of ``printf`` in the program with the actual
 location of ``printf`` in the library.
 
 Run the following command:
+
+.. index::
+   single: ldd
 
 ::
 
@@ -211,6 +258,10 @@ Linux distribution, and see what libraries they rely on.
 Finding Information about Libraries
 -----------------------------------
 
+.. index::
+   single: calling interface
+   single: prototype
+
 Okay, so now that you know about libraries, the question is, how do you
 find out what libraries you have on your system and what they do? Well,
 let's skip that question for a minute and ask another question: How do
@@ -222,11 +273,20 @@ Let's take a look at the function ``printf``. Its calling interface
 
    int printf(char *string, ...);
 
+.. index::
+   single: functions
+   single: C programming language
+
 In Linux, functions are described in the C programming language. In
 fact, most Linux programs are written in C. That is why most
 documentation and binary compatibility is defined using the C language.
 The interface to the ``printf`` function above is described using the C
 programming language.
+
+.. index::
+   single: parameters
+   single: char
+   single: *
 
 This definition means that there is a function ``printf``. The things
 inside the parenthesis are the function's parameters or arguments. The
@@ -243,6 +303,12 @@ looked like this:
 
        pushl $helloworld
        call  printf
+
+.. index::
+   single: printf
+   single: null character
+   single: int
+   single: ...
 
 So, we pushed the address of the ``hello`` string, rather than the
 actual characters. You might notice that we didn't push the length of
@@ -281,6 +347,9 @@ Then run the program with ``./printf-example``, and it should say this:
 
    Hello! Jonathan is a person who loves the number 3
 
+.. index::
+   single: printf
+
 Now, if you look at the code, you'll see that we actually push the
 format string last, even though it's the first parameter listed. You
 always push a functions parameters in reverse order. [2]_ You may be
@@ -297,10 +366,30 @@ all of the control characters it needs to replace, pull them off the
 stack, convert them to a suitable representation (numbers have to be
 converted to strings, etc), and stick them all together appropriately.
 
+.. index::
+   single: C programming language
+   single: prototypes
+
 We've seen how to use the C programming language prototypes to call
 library functions. To use them effectively, however, you need to know
 several more of the possible data types for reading functions. Here are
 the main ones:
+
+.. index::
+   single: int
+   single: long
+   single: long long
+   single: short
+   single: char
+   single: float
+   single: double
+   single: unsigned
+   single: *
+   single: direct addressing mode
+   single: immediate mode addressing
+   single: array
+   single: struct
+   single: typedef
 
 ``int``
    An ``int`` is an integer number (4 bytes on x86 processor).
@@ -385,6 +474,11 @@ the main ones:
    shorter than a word are passed to functions, they are passed as longs
    on the stack.
 
+.. index::
+   single: /usr/lib
+   single: /lib
+   single: objdump
+
 That's how to read function documentation. Now, let's get back to the
 question of how to find out about libraries. Most of your system
 libraries are in ``/usr/lib`` or ``/lib``. If you want to
@@ -403,6 +497,16 @@ Useful Functions
 
 Several useful functions you will want to be aware of from the ``c``
 library include:
+
+.. index::
+   single: strlen
+   single: strcmp
+   single: strdup
+   single: fopen
+   single: fclose
+   single: fgets
+   single: fputs
+   single: fprintf
 
 -  ``size_t strlen (const char *s)`` calculates the size of
    null-terminated strings.
@@ -437,6 +541,9 @@ http://www.gnu.org/software/libc/manual/
 Building a Dynamic Library
 --------------------------
 
+.. index::
+   single: dynamic library
+
 Let's say that we wanted to take all of our shared code from
 :ref:`records` and build it into a dynamic library to use in our
 programs. The first thing we would do is assemble them like normal:
@@ -453,6 +560,9 @@ dynamic library. This changes our linker command to this:
 
    ld -m elf_i386 -shared write-record.o read-record.o -o librecord.so
 
+.. index::
+   single: dynamic library
+
 This links both of these files together into a dynamic library called
 ``librecord.so``. This file can now be used for multiple programs. If we
 need to update the functions contained within it, we can just update
@@ -466,6 +576,10 @@ Let's look at how we would link against this library. To link the
    as -32 write-records.s -o write-records
    ld -m elf_i386 -L . -dynamic-linker /lib/ld-linux.so.2 \
       -o write-records -lrecord write-records.o
+
+.. index::
+   single: /lib
+   single: /usr/lib
 
 In this command, ``-L .`` told the linker to look for libraries in the
 current directory (it usually only searches ``/lib`` directory,
@@ -483,11 +597,17 @@ try it, we will get an error like the following:
    librecord.so: cannot open shared object file: No such
    file or directory
 
+.. index::
+   single: /etc/ld.so.conf
+
 This is because, by default, the dynamic linker only searches ``/lib``,
 ``/usr/lib``, and whatever directories are listed in
 ``/etc/ld.so.conf`` for libraries. In order to run the
 program, you either need to move the library to one of these
 directories, or execute the following command:
+
+.. index::
+   single: LD_LIBRARY_PATH
 
 ::
 
@@ -507,6 +627,9 @@ libraries.
 
 For further information about dynamic linking, see the following sources
 on the Internet:
+
+.. index::
+   single: ELF
 
 -  The man page for ``ld.so`` contains a lot of information about how
    the Linux dynamic linker works.

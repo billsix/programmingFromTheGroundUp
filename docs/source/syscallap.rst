@@ -19,8 +19,30 @@ to be minimalistic while the library functions were designed to be easy
 to program with. For information about the Linux C library, see the
 manual at http://www.gnu.org/software/libc/manual/
 
+.. index::
+   single: %eax
+   single: %ebx
+   single: %ecx
+   single: %edx
+
 Remember that %eax holds the system call numbers, and
 that the return values and error codes are also stored in %eax.
+
+.. index::
+   single: exit
+   single: read
+   single: write
+   single: open
+   single: close
+   single: chdir
+   single: lseek
+   single: getpid
+   single: mkdir
+   single: rmdir
+   single: dup
+   single: pipe
+   single: brk
+   single: ioctl
 
 .. list-table:: Important Linux System Calls
    :header-rows: 1
@@ -129,6 +151,10 @@ that the return values and error codes are also stored in %eax.
        actual usage varies based on the type of file or device
        your descriptor references.
 
+.. index::
+   single: UNIX manual
+   single: C programming language
+
 A more complete listing of system calls, along with additional
 information is available at http://www.lxhp.in-berlin.de/lhpsyscal.html
 You can also get more information about a system call by typing in
@@ -136,6 +162,9 @@ You can also get more information about a system call by typing in
 system call from section 2 of the UNIX manual. However, this refers to
 the usage of the system call from the C programming language, and may or
 may not be directly helpful.
+
+.. index::
+   single: system calls
 
 For information on how system calls are implemented on Linux, see the
 Linux Kernel 2.4 Internals section on how system calls are implemented
