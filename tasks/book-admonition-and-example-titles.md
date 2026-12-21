@@ -1,37 +1,26 @@
 # Restore the titles of the book's notes, warnings and example
 
-**Status:** in progress (go-ahead William Emerison Six <billsix@gmail.com>, 2026-12-21,
-on branch `sphinx-port-review-2026-12-21`)
-
-**Priority:** 4
-
-**Difficulty:** 1
-
-**Created:** 2026-12-21 (William Emerison Six <billsix@gmail.com>)
+**Completed:** 2026-12-21, on branch `sphinx-port-review-2026-12-21` (go-ahead William
+Emerison Six <billsix@gmail.com>, 2026-12-21).
 
 **Source:** `tasks/sphinx-port-review.md`, finding 2.
 
-## BLUF
-
 The conversion turned each titled `<note>`/`<warning>` into a plain `.. note::` or
-`.. warning::`, so the box says "Note" where upstream says "Quick System Call Review",
-and the one `<example>` lost its title ("Example 1-1. How the computer processes
-keyboard sigals" in the PDF). Done means the six titled boxes and the example carry
-upstream's titles.
+`.. warning::`, so each box said "Note" where upstream says, for example, "Quick System
+Call Review", and the one `<example>` lost its title.
 
-## Context
+## What was done
 
-The titled elements (`upstreamSource/*.xml`): FirstProgsCh "Quick System Call Review"
-(note), FunctionsCh "Destruction of Registers" (warning) and "Extended Specification"
-(note), LinkingCh "Compatibility Note" (note), MemoryIntCh "Resident Set Size" (note),
-IntroductionCh "How the computer processes keyboard sigals" (example; "sigals" is
-upstream's typo, kept per `CLAUDE.md` "Conventions"... but the maintainer's spelling
-sweep `3b2a6da` fixed upstream typos elsewhere, so it is fixed here too). The GDBAp
-warning has no title.
+- `.. admonition:: TITLE` with `:class: note` or `:class: warning` (the same styling),
+  carrying upstream's title: `firstprog.rst` "Quick System Call Review",
+  `functions.rst` "Destruction of Registers" (warning) and "Extended Specification",
+  `linking.rst` "Compatibility Note", `memoryint.rst` "Resident Set Size". The untitled
+  warning in `gdbap.rst` stays as it was.
+- `intro.rst`: the keyboard diagram is a `code-block` captioned "How the computer
+  processes keyboard signals" (upstream: "sigals"; fixed in the spirit of the
+  maintainer's spelling sweep `3b2a6da`).
 
-## Plan
+## Verification
 
-1. Each titled note/warning becomes `.. admonition:: TITLE` with `:class: note` or
-   `:class: warning`.
-2. The example's literal block becomes a `code-block` with `:caption:`.
-3. Build; check each in HTML and PDF.
+HTML and PDF build with no warning; the PDF shows each title on its box and "Listing 1:
+How the computer processes keyboard signals" on the diagram.

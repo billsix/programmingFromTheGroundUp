@@ -366,7 +366,8 @@ number of parameters to %esp using the ``addl``
 instruction, if you don't need the values of the parameters
 anymore). [5]_
 
-.. warning::
+.. admonition:: Destruction of Registers
+   :class: warning
 
    When you call a function, you should assume that everything currently
    in your registers will be wiped out. The only register that is
@@ -395,7 +396,8 @@ anymore). [5]_
    languages. Or in the case of assembly language, be sure you know how
    to call the other language's functions.
 
-.. note::
+.. admonition:: Extended Specification
+   :class: note
 
    Details of the C language calling convention (also known as the ABI,
    or Application Binary Interface) is available online. We have

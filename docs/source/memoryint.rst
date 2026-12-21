@@ -281,7 +281,8 @@ leads to a condition called *swap death* which leads to your system
 being unresponsive and unproductive. It's usually usually recoverable if
 you start terminating your memory-hungry programs, but it's a pain.
 
-.. note::
+.. admonition:: Resident Set Size
+   :class: note
 
    The amount of memory that your program currently has in physical
    memory is called its resident set size, and can be viewed by using

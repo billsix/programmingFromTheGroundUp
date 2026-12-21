@@ -318,7 +318,8 @@ control. In this case, all we're doing is asking Linux to terminate the
 program, in which case we won't be back in control. If we didn't signal
 the interrupt, then no system call would have been performed.
 
-.. note::
+.. admonition:: Quick System Call Review
+   :class: note
 
    To recap - Operating System features are accessed through system
    calls. These are invoked by setting up the registers in a special way

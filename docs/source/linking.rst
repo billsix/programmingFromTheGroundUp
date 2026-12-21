@@ -377,7 +377,8 @@ the main ones:
    ``typedef``\ s are useful for giving types more meaningful and
    descriptive names.
 
-.. note::
+.. admonition:: Compatibility Note
+   :class: note
 
    The listed sizes are for intel-compatible (x86) machines. Other
    machines will have different sizes. Also, even when parameters
