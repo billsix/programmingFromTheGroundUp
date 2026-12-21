@@ -40,3 +40,20 @@ highlight_language = 'none'
 
 html_theme = "furo"
 html_static_path = ['_static']
+
+
+# -- Options for LaTeX output ------------------------------------------------
+# The appendices, in upstream's order (upstreamSource/ProgrammingGroundUp.xml);
+# the LaTeX builder letters them A to I.  index.rst lists them in an HTML-only
+# toctree, so the PDF does not also number them as chapters.
+latex_appendices = [
+    'guiap',
+    'instructionsap',
+    'syscallap',
+    'asciiap',
+    'ctranslationap',
+    'gdbap',
+    'historyap',
+    'fdlap',
+    'dedicationap',
+]
