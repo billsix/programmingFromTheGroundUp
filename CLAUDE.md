@@ -32,7 +32,7 @@ five Linux ISAs so students can compare them.
 
 ## Build / container workflow
 
-Fedora-44 + podman family template (`BUILD_DOCS`, `USE_GRAPHICS` build args).
+Fedora-45 + podman family template (`BUILD_DOCS`, `USE_GRAPHICS` build args).
 
 - `make image` — build the image. Installs a **32-bit multilib** toolchain
   (`glibc-devel.i686`, `libgcc.i686`, …) so i386 binaries build and run on x86-64, plus
