@@ -26,8 +26,11 @@ git tag v0.0.1 && git push github v0.0.1
 `[HOST]` A `v*` tag pushed to GitHub runs `.github/workflows/release.yml`: it pushes the
 image to `ghcr.io/billsix/programmingfromthegroundup` (`:<tag>` and `:latest`) and
 attaches the book's PDF, EPUB and zipped HTML to a GitHub Release. `make
-release-artifacts RELEASE_VERSION=v0.0.1` builds the same three files into `./dist/`
-locally.
+release-artifacts RELEASE_VERSION=v0.0.1` builds the same three files into
+`./output/release/` locally.
+
+> Push the tag on its own, not with `--tags`: GitHub starts no workflow for any tag
+> when one push sends more than three tags.
 
 ## Development environment
 

@@ -41,7 +41,7 @@ Fedora-44 + podman family template (`BUILD_DOCS`, `USE_GRAPHICS` build args).
 - `make docs` / `html` / `pdf` / `epub` — build the book; output under `/output/pgu/`.
 - `make format` — clang-format the C.
 - `make release-artifacts` / `make image-push` — what `.github/workflows/release.yml`
-  runs on a `v*` tag: the book's PDF, EPUB and zipped HTML into `dist/`, and the image
+  runs on a `v*` tag: the book's PDF, EPUB and zipped HTML into `output/release/`, and the image
   to `ghcr.io/billsix/programmingfromthegroundup`. The image bakes `src/`, `docs/` and
   the entrypoints, so a pulled image runs alone; the run targets bind-mount the working
   tree over them. The book build (`entrypoint/build-book.sh`) calls `sphinx-build`

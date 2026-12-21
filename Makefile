@@ -104,14 +104,15 @@ epub: image  ## Build the book in EPUB form
 # The workflow logs in to the registry and creates the GitHub Release; building
 # the image, the book and the release files is here, so it runs the same locally:
 #   make release-artifacts RELEASE_VERSION=v0.0.1
+# The release files go in output/release/, next to the book's own output/pgu/.
 RELEASE_VERSION ?= $(shell git describe --tags --always --dirty)
-DIST_DIR ?= dist
+RELEASE_DIR ?= output/release
 IMAGE_REF ?= ghcr.io/billsix/$(CONTAINER_NAME)
-RELEASE_BASE = $(DIST_DIR)/$(CONTAINER_NAME)-$(RELEASE_VERSION)
+RELEASE_BASE = $(RELEASE_DIR)/$(CONTAINER_NAME)-$(RELEASE_VERSION)
 
 .PHONY: release-artifacts
-release-artifacts: docs ## (CI) the book's PDF, EPUB and zipped HTML in $(DIST_DIR)
-	mkdir -p $(DIST_DIR)
+release-artifacts: docs ## (CI) the book's PDF, EPUB and zipped HTML in $(RELEASE_DIR)
+	mkdir -p $(RELEASE_DIR)
 	@test -f output/pgu/pdf/$(CONTAINER_NAME).pdf \
 		|| { echo "missing output/pgu/pdf/$(CONTAINER_NAME).pdf"; exit 1; }
 	cp output/pgu/pdf/$(CONTAINER_NAME).pdf $(RELEASE_BASE).pdf
@@ -122,7 +123,7 @@ release-artifacts: docs ## (CI) the book's PDF, EPUB and zipped HTML in $(DIST_D
 		|| { echo "missing output/pgu/html/index.html"; exit 1; }
 	rm -f $(RELEASE_BASE)-html.zip
 	cd output/pgu && zip -r -q -X $(abspath $(RELEASE_BASE))-html.zip html
-	ls -l $(DIST_DIR)
+	ls -l $(RELEASE_DIR)
 
 .PHONY: image-push
 image-push: image ## (CI) tag the image $(IMAGE_REF):$(RELEASE_VERSION) and :latest, push both (log in first)
