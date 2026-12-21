@@ -44,6 +44,6 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/*.pdf
-            dist/*.epub
-            dist/*-html.zip
+            output/release/*.pdf
+            output/release/*.epub
+            output/release/*-html.zip

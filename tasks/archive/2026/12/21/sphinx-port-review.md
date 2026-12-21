@@ -52,9 +52,9 @@ repository's `tasks/archive/2026/12/21/pgu-port-review.md`.
 
 ## Second pass: everything the reader sees
 
-The maintainer asked whether the tables and formatting were really checked
-(William Emerison Six <billsix@gmail.com>, 2026-12-21). They were not: `word_diff.py`
-skipped table bodies and code, and the first pass compared counts. A second script,
+The maintainer asked whether the tables and formatting were really checked (William
+Emerison Six <billsix@gmail.com>, 2026-12-21). They were not: `word_diff.py` skipped
+table bodies and code, and the first pass compared counts. A second script,
 `tasks/adhoc/sphinx-port-review/compare_rendered.py` (deleted with its commit), compared
 each page of the built HTML, all text included, with the XML (code entities expanded),
 and compared the phrases upstream sets in italics or as code with the page's. What was
@@ -66,17 +66,17 @@ cross-reference text, was fixed:
 - **ASCII table:** the `+` and `-` cells were empty (read as list markers), `&` and `'`
   shared one cell leaving the `+7` cell empty, and `"` and `'` came out as curly quotes.
 - **Book titles:** 45 `<citetitle>`s (the reading lists in "Moving On from Here", and
-  one each in "Dealing with Files", "All About Functions" and the instructions
-  appendix) had lost their italics.
-- **A footnote** in "Your First Programs" printed its code markup literally
-  ("letter ``e``?").
+  one each in "Dealing with Files", "All About Functions" and the instructions appendix)
+  had lost their italics.
+- **A footnote** in "Your First Programs" printed its code markup literally ("letter
+  `e`?").
 - **The GDB quick-reference** had lost its title, "Common GDB Debugging Commands" (a
   rubric above its tables).
 - **Wording:** the `lseek` row said "Reposition" (from `78fc133`; upstream
   "Repositions"), and the licence's addendum template had lost its "©".
 
-The table cells of the instruction, system-call and GDB appendices matched upstream
-word for word.
+The table cells of the instruction, system-call and GDB appendices matched upstream word
+for word.
 
 ## This edition's copyright line and history entry
 

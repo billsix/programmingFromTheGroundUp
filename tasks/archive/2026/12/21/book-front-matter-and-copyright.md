@@ -12,11 +12,11 @@ version to preserve the document's copyright notices and its licence notice.
 
 ## What was done
 
-- `docs/source/index.rst`, before the table of contents: author and editor, "Copyright
-  © 2004 by Jonathan Bartlett" (the XML's year; the 1.0 PDF says 2003), the licence
-  notice verbatim with its reference to the licence appendix as a `:ref:`, the
-  trademark, purchase, "not a reference book" and electronic-copy paragraphs, in the
-  order the 1.0 PDF prints them. A comment names the source.
+- `docs/source/index.rst`, before the table of contents: author and editor, "Copyright ©
+  2004 by Jonathan Bartlett" (the XML's year; the 1.0 PDF says 2003), the licence notice
+  verbatim with its reference to the licence appendix as a `:ref:`, the trademark,
+  purchase, "not a reference book" and electronic-copy paragraphs, in the order the 1.0
+  PDF prints them. A comment names the source.
 - Left out, as the 1.0 PDF leaves them out: the print edition's ISBN, publisher and
   cataloging data (upstream marks them "not actual legal notices").
 - Not added: the "Programming is a tool" paragraph the review planned for; it is

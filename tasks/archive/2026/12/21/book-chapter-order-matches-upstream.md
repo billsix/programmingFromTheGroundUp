@@ -9,8 +9,8 @@ Emerison Six <billsix@gmail.com>, 2026-12-21).
 (`9af4540`) left them: "Reading and Writing Simple Records" 13th instead of 6th
 ("Developing Robust Programs" builds on its programs), "Intermediate Memory Topics"
 before "Sharing Functions with Code Libraries", the appendices after the chapters in
-another order and numbered as chapters, and two pages that are not in the upstream
-book in the table of contents. No commit had chosen that order (`de8caf9` only moved
+another order and numbered as chapters, and two pages that are not in the upstream book
+in the table of contents. No commit had chosen that order (`de8caf9` only moved
 `fdlap.rst`).
 
 ## What was done
@@ -29,5 +29,5 @@ book in the table of contents. No commit had chosen that order (`de8caf9` only m
 
 Built in the project image (`tasks/adhoc/sphinx-port-review/build_check.sh`; the
 `docs/Makefile` targets run an interactive aspell pass first): HTML and LaTeX builds
-with no warning; the PDF's table of contents reads chapters 1 to 13 and appendices A
-to I in upstream's order, with no unresolved reference (`??`) in its text.
+with no warning; the PDF's table of contents reads chapters 1 to 13 and appendices A to
+I in upstream's order, with no unresolved reference (`??`) in its text.
