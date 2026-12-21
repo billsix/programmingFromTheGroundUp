@@ -20,7 +20,7 @@ the git history to sort intentional changes from port problems.
   `$500`, `ST_INPUT_DESCRIPTOR`, `SYS_BRK`, `$helloworld`, the Intel-syntax example, the
   C-translation offsets and `&a`); line numbers on the listings (`:lineno-match:` and
   `:linenos:`) and `:language: asm` (`ee64012`); the LLDB section in the GDB appendix
-  (`3319dab`).
+  (`78fc133`).
 - Cross-references, footnotes, emphasis, tables and the five figures match upstream per
   chapter. Upstream's figures have no captions; its floating-point table is commented
   out upstream.
