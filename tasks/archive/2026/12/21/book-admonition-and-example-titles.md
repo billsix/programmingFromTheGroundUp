@@ -12,10 +12,10 @@ Call Review", and the one `<example>` lost its title.
 ## What was done
 
 - `.. admonition:: TITLE` with `:class: note` or `:class: warning` (the same styling),
-  carrying upstream's title: `firstprog.rst` "Quick System Call Review",
-  `functions.rst` "Destruction of Registers" (warning) and "Extended Specification",
-  `linking.rst` "Compatibility Note", `memoryint.rst` "Resident Set Size". The untitled
-  warning in `gdbap.rst` stays as it was.
+  carrying upstream's title: `firstprog.rst` "Quick System Call Review", `functions.rst`
+  "Destruction of Registers" (warning) and "Extended Specification", `linking.rst`
+  "Compatibility Note", `memoryint.rst` "Resident Set Size". The untitled warning in
+  `gdbap.rst` stays as it was.
 - `intro.rst`: the keyboard diagram is a `code-block` captioned "How the computer
   processes keyboard signals" (upstream: "sigals"; fixed in the spirit of the
   maintainer's spelling sweep `3b2a6da`).

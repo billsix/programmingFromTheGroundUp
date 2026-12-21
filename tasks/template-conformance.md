@@ -2,9 +2,7 @@
 
 **Status:** in progress (go-ahead William Emerison Six <billsix@gmail.com>, 2026-12-21:
 "yes to both on a branch, committed unsigned, use output/release and do the conformance
-task")
-**Priority:** 3
-**Difficulty:** 3
+task") **Priority:** 3 **Difficulty:** 3
 
 ## BLUF
 
