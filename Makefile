@@ -13,7 +13,9 @@ CONTAINER_NAME = programmingfromthegroundup
 
 # Extra `podman run` flags. Nested in the runClaudeInContainer sandbox
 # (NESTED_PODMAN=1) cgroups are unavailable, so turn them off there.
-PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),--cgroups=disabled)
+# Only where the cgroup tree is read-only (an older host stack); elsewhere a nested run keeps
+# its cgroup, so --memory, --cpus, --pids-limit and podman stats work.
+PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),$(if $(shell test -w /sys/fs/cgroup/cgroup.subtree_control || echo ro),--cgroups=disabled))
 
 # In-container repo mount path (the whole working tree, over the baked copy).
 REPO_MOUNT = /pgu
