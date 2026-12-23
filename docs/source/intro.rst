@@ -121,6 +121,45 @@ responsive mailing list available.
 
    *Added in 2026 by Bill Six and Claude.*
 
+About This Edition
+------------------
+
+The first version of this book is from 2004, and computers have changed
+since then. The original words have been left as they were. Where
+something is no longer true, a box titled "Out of Date" follows it, with
+what is true in 2026. Those boxes were written by Bill Six and Claude,
+an AI model.
+
+A few statements were mistakes from the start, and these have been
+corrected without a mark in the text:
+
+-  In :ref:`firstprogs`, ``.int`` takes up four storage locations for
+   each number, not two.
+
+-  In the chapter on robust programs, the test for a file that could not
+   be opened jumps with ``jge``, not ``jl``.
+
+-  In the chapter on code libraries, the command that shows the symbols
+   of a library is ``objdump -T``, not ``objdump -R``.
+
+-  In the chapter on memory, ``pushl`` moves %esp before it stores the
+   value, not after.
+
+-  In the same chapter, the ``brk`` system call does not return zero when
+   it fails, and does not round the break up. The memory manager in
+   ``alloc.s`` now notices when there is no more memory.
+
+-  In the appendix on C, the ``while`` loop ends with ``jle``, not
+   ``jge``.
+
+-  In the appendix on instructions, the instructions that move data or
+   jump do not change the flags, and the first volume of the Intel manual
+   is *Basic Architecture*.
+
+-  In the appendix on GDB, ``print/x $eax`` is the command that prints in
+   hexadecimal, and LLDB needs the name of the source file to set a
+   breakpoint at a line.
+
 Your Tools
 ----------
 

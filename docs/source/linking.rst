@@ -509,7 +509,7 @@ That's how to read function documentation. Now, let's get back to the
 question of how to find out about libraries. Most of your system
 libraries are in ``/usr/lib`` or ``/lib``. If you want to
 just see what symbols they define, just run
-``objdump -R FILENAME`` where ``FILENAME`` is the full path to
+``objdump -T FILENAME`` where ``FILENAME`` is the full path to
 the library. The output of that isn't too helpful, though, for finding
 an interface that you might need. Usually, you have to know what library
 you want at the beginning, and then just read the documentation. Most

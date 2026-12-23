@@ -245,7 +245,7 @@ This can be rendered in assembly language like this:
        movl  a, %eax
        movl  b, %ebx
        cmpl  %eax, %ebx
-       jge   loop_end
+       jle   loop_end
 
    loop_body:
        #Do stuff here

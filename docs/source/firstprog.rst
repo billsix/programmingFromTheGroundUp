@@ -676,9 +676,10 @@ There are several different types of memory locations other than
    to numbers between 0 and 255.
 
 ``.int``
-   Ints (which differ from the ``int`` instruction) take up two storage
-   locations for each number. These are limited to numbers between 0
-   and 65535. [9]_
+   Ints (which differ from the ``int`` instruction) take up four storage
+   locations for each number, the same as ``.long``. To use only two
+   storage locations for each number, write ``.short``. Those are limited
+   to numbers between 0 and 65535. [9]_
 
 ``.long``
    Longs take up four storage locations. This is the same amount of

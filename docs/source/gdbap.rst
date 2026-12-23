@@ -177,7 +177,7 @@ check the contents of register in GDB. The first one is the command
 ``info register``. This will display the contents of all
 registers in hexadecimal. However, we are only interested in
 %eax at this point. To just display %eax we can do
-``print/$eax`` to print it in hexadecimal, or do ``print/d $eax``
+``print/x $eax`` to print it in hexadecimal, or do ``print/d $eax``
 to print it in decimal. Notice that in GDB, registers are prefixed with
 dollar signs rather than percent signs. Your screen should have this on
 it:
@@ -548,8 +548,9 @@ To start an LLDB session in place of GDB, assemble with
    * - ``breakpoint list``
      - Print a list of all breakpoints and their numbers (breakpoint
        numbers are used for other breakpoint commands).
-   * - ``breakpoint set --line`` *linenum*
-     - Set a breakpoint at line number *linenum*.
+   * - ``breakpoint set --file`` *file* ``--line`` *linenum*
+     - Set a breakpoint at line number *linenum* of the source file
+       *file*, for example ``maximum.s``.
    * - ``breakpoint set --address`` *addr*
      - Set a breakpoint at memory address *addr*.
    * - ``breakpoint set --name`` *fn*

@@ -100,7 +100,7 @@ mostly used for moving data from one place to another.
    +------------------------------------+--------------+----------------+
    | Instruction                        | Operands     | Affected Flags |
    +====================================+==============+================+
-   | movl                               | I/R/M, I/R/M | O/S/Z/A/C      |
+   | movl                               | I/R/M, I/R/M |                |
    +------------------------------------+--------------+----------------+
    | This copies a word of data from    |              |                |
    | one location to another.           |              |                |
@@ -108,12 +108,12 @@ mostly used for moving data from one place to another.
    | contents of %eax to                |              |                |
    | %ebx                               |              |                |
    +------------------------------------+--------------+----------------+
-   | movb                               | I/R/M, I/R/M | O/S/Z/A/C      |
+   | movb                               | I/R/M, I/R/M |                |
    +------------------------------------+--------------+----------------+
    | Same as ``movl``, but operates on  |              |                |
    | individual bytes.                  |              |                |
    +------------------------------------+--------------+----------------+
-   | leal                               | M, I/R/M     | O/S/Z/A/C      |
+   | leal                               | M, I/R/M     |                |
    +------------------------------------+--------------+----------------+
    | This takes a memory location given |              |                |
    | in the standard format, and,       |              |                |
@@ -125,7 +125,7 @@ mostly used for moving data from one place to another.
    | ``5 + %ebp + 1*%ecx`` and stores   |              |                |
    | that in %eax                       |              |                |
    +------------------------------------+--------------+----------------+
-   | popl                               | R/M          | O/S/Z/A/C      |
+   | popl                               | R/M          |                |
    +------------------------------------+--------------+----------------+
    | Pops the top of the stack into the |              |                |
    | given location. This is equivalent |              |                |
@@ -135,7 +135,7 @@ mostly used for moving data from one place to another.
    | the top of the stack into the      |              |                |
    | %eflags register.                  |              |                |
    +------------------------------------+--------------+----------------+
-   | pushl                              | I/R/M        | O/S/Z/A/C      |
+   | pushl                              | I/R/M        |                |
    +------------------------------------+--------------+----------------+
    | Pushes the given value onto the    |              |                |
    | stack. This is the equivalent to   |              |                |
@@ -147,7 +147,7 @@ mostly used for moving data from one place to another.
    | %eflags register onto the          |              |                |
    | top of the stack.                  |              |                |
    +------------------------------------+--------------+----------------+
-   | xchgl                              | R/M, R/M     | O/S/Z/A/C      |
+   | xchgl                              | R/M, R/M     |                |
    +------------------------------------+--------------+----------------+
    | Exchange the values of the given   |              |                |
    | operands.                          |              |                |
@@ -486,7 +486,7 @@ These instructions may alter the flow of the program.
    +-----------------------------+---------------------+----------------+
    | Instruction                 | Operands            | Affected Flags |
    +=============================+=====================+================+
-   | call                        | destination address | O/S/Z/A/C      |
+   | call                        | destination address |                |
    +-----------------------------+---------------------+----------------+
    | This pushes what would be   |                     |                |
    | the next value for          |                     |                |
@@ -503,7 +503,7 @@ These instructions may alter the flow of the program.
    | the function at the address |                     |                |
    | in %eax.                    |                     |                |
    +-----------------------------+---------------------+----------------+
-   | int                         | I                   | O/S/Z/A/C      |
+   | int                         | I                   |                |
    +-----------------------------+---------------------+----------------+
    | Causes an interrupt of the  |                     |                |
    | given number. This is       |                     |                |
@@ -511,7 +511,7 @@ These instructions may alter the flow of the program.
    | calls and other kernel      |                     |                |
    | interfaces.                 |                     |                |
    +-----------------------------+---------------------+----------------+
-   | Jcc                         | destination address | O/S/Z/A/C      |
+   | Jcc                         | destination address |                |
    +-----------------------------+---------------------+----------------+
    | Conditional branch. ``cc``  |                     |                |
    | is the *condition code*.    |                     |                |
@@ -558,7 +558,7 @@ These instructions may alter the flow of the program.
    | -  ``ecxz`` - %ecx          |                     |                |
    |    is zero                  |                     |                |
    +-----------------------------+---------------------+----------------+
-   | jmp                         | destination address | O/S/Z/A/C      |
+   | jmp                         | destination address |                |
    +-----------------------------+---------------------+----------------+
    | An unconditional jump. This |                     |                |
    | simply sets %eip to         |                     |                |
@@ -572,7 +572,7 @@ These instructions may alter the flow of the program.
    | the address in              |                     |                |
    | %eax.                       |                     |                |
    +-----------------------------+---------------------+----------------+
-   | ret                         |                     | O/S/Z/A/C      |
+   | ret                         |                     |                |
    +-----------------------------+---------------------+----------------+
    | Pops a value off of the     |                     |                |
    | stack and then sets         |                     |                |
@@ -752,7 +752,7 @@ of these use the Intel syntax, not the AT&T syntax. The most
 important ones are their *IA-32 Intel Architecture Software Developer's
 Manual* in its three volumes::
 
--  Volume 1: System Programming Guide (http://developer.intel.com/design/pentium4/manuals/245470.htm)
+-  Volume 1: Basic Architecture (http://developer.intel.com/design/pentium4/manuals/245470.htm)
 
 -  Volume 2: Instruction Set Reference (http://developer.intel.com/design/pentium4/manuals/245471.htm)
 

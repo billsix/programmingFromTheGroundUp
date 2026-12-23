@@ -356,7 +356,7 @@ calls actually complete properly. Linux returns its status code in
        #condition that the negative number
        #represents.
        cmpl  $0, %eax
-       jl    continue_processing
+       jge   continue_processing
 
 
        #Send the error

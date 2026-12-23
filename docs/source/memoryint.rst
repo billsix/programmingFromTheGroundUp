@@ -136,8 +136,8 @@ is equivalent to
 
 ::
 
-       movl %eax, (%esp)
        subl $4, %esp
+       movl %eax, (%esp)
 
 Likewise, the instruction
 
@@ -404,10 +404,9 @@ system call. The ``brk`` system call is call number 45 (which will be in
 %eax). %ebx should be loaded with the requested
 breakpoint. Then you call ``int $0x80`` to signal Linux to do its work.
 After mapping in your memory, Linux will return the new break point in
-%eax. The new break point might actually be larger than what you
-asked for, because Linux rounds up to the nearest page. If there is not
-enough physical memory or swap to fulfill your request, Linux will
-return a zero in %eax. Also, if you call ``brk`` with a zero in
+%eax, which is the one you asked for. If Linux cannot fulfill your
+request, it leaves the break point where it was and returns that address
+in %eax instead. Also, if you call ``brk`` with a zero in
 %ebx, it will simply return the last usable memory address.
 
 .. index::
@@ -671,12 +670,13 @@ When we reach this point in the code, %ebx holds where we want
 the next region of memory to be. So, we add our header size and region
 size to %ebx, and that's where we want the system break to be.
 We then push all the registers we want to save on the stack, and call
-the ``brk`` system call. After that we check for errors:
+the ``brk`` system call. After that we check for errors. If Linux gave
+us the break we asked for, %eax is now equal to %ebx:
 
 ::
 
-       cmpl  $0, %eax
-       je    error
+       cmpl  %ebx, %eax
+       jne   error
 
 If there were no errors we pop the registers back off the stack, mark
 the memory as unavailable, record the size of the memory, and make sure
