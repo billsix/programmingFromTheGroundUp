@@ -100,6 +100,10 @@ must always re-assemble and re-link programs after you modify the source
 file for the changes to occur in the program*. You can run ``exit`` by
 typing in the command
 
+::
+
+   ./exit
+
 .. admonition:: Out of Date
    :class: note
 
@@ -112,10 +116,6 @@ typing in the command
    them out.
 
    *Added in 2026 by Bill Six and Claude.*
-
-::
-
-   ./exit
 
 .. index::
    single: ./

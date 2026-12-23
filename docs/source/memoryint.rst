@@ -128,20 +128,6 @@ where the stack pointer, %esp, is pointing. Further
 pushes on the stack move %esp down in memory. For example, the
 instruction
 
-.. admonition:: Out of Date
-   :class: note
-
-   The order described here is still right, but the numbers are not. On
-   a 64-bit Linux system, the stack of a 32-bit program starts near
-   0xffffffff, not at 0xbfffffff. The exact place is different each time
-   the program runs. Linux does this on purpose, because a program is
-   harder to attack when nobody can know in advance where its stack is.
-   For the same reason the first system break is not directly after the
-   ``.bss`` section but some random distance higher. Never write such an
-   address into your program as a fixed number.
-
-   *Added in 2026 by Bill Six and Claude.*
-
 ::
 
        pushl %eax
@@ -165,6 +151,20 @@ is the same as
 
        movl (%esp), %eax
        addl $4, %esp
+
+.. admonition:: Out of Date
+   :class: note
+
+   The order described here is still right, but the numbers are not. On
+   a 64-bit Linux system, the stack of a 32-bit program starts near
+   0xffffffff, not at 0xbfffffff. The exact place is different each time
+   the program runs. Linux does this on purpose, because a program is
+   harder to attack when nobody can know in advance where its stack is.
+   For the same reason the first system break is not directly after the
+   ``.bss`` section but some random distance higher. Never write such an
+   address into your program as a fixed number.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 .. index::
    single: system break
@@ -485,13 +485,13 @@ To assemble the program, do the following:
 
    as --32 alloc.s -o alloc.o
 
-   .. admonition:: Out of Date
-      :class: note
+.. admonition:: Out of Date
+   :class: note
 
-      The original command had no ``--32``. On a 64-bit system it fails
-      without it; :ref:`firstprogs` explains the option.
+   The original command had no ``--32``. On a 64-bit system it fails
+   without it; :ref:`firstprogs` explains the option.
 
-      *Added in 2026 by Bill Six and Claude.*
+   *Added in 2026 by Bill Six and Claude.*
 
 Okay, now let's look at the code.
 

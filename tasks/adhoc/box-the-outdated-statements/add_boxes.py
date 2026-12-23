@@ -40,7 +40,8 @@ OWN_TEXT: dict[str, str] = {
 }
 
 #: Each box: the item of the task or a key of ``OWN_TEXT``, the chapter, words in the
-#: paragraph it follows, and "paragraph" or "list" (after the whole list).
+#: paragraph it follows, and "paragraph", "list" (after the whole list) or
+#: "code" (after the code block, for words in it or just before it).
 PLACES: list[tuple[str, str, str, str]] = [
     ("1", "intro", "mailman/listinfo/pgubook-readers", "paragraph"),
     ("2", "intro", "K-12 Linux Project", "paragraph"),
@@ -49,7 +50,7 @@ PLACES: list[tuple[str, str, str, str]] = [
     ("5", "intro", "distribution that boots from CD", "paragraph"),
     ("6-short", "memory", "256 megabytes of computer memory", "paragraph"),
     ("8", "memory", "if enough memory is installed", "paragraph"),
-    ("7", "firstprog", "is the command to run the linker", "paragraph"),
+    ("7", "firstprog", "typing in the command :: ./exit", "code"),
     ("9", "firstprog", "The ``0x80`` is the interrupt", "paragraph"),
     ("8-short", "firstprog", "these processors are not widely used", "paragraph"),
     ("11", "functions", "register a lot faster", "paragraph"),
@@ -57,12 +58,12 @@ PLACES: list[tuple[str, str, str, str]] = [
     ("12", "linking", "The numbers in parenthesis may be different", "paragraph"),
     ("13", "linking", "A ``long`` is also an integer number", "paragraph"),
     ("14", "linking", "node21.html", "list"),
-    ("15", "memoryint", "addressed on Linux is location 0xbfffffff", "paragraph"),
+    ("15", "memoryint", "is the same as :: movl (%esp), %eax", "code"),
     ("6", "memoryint", "between 16 and 512 Megabytes", "paragraph"),
     ("16", "memoryint", "set up a swap partition", "paragraph"),
     ("17", "memoryint", 'labelled "RSS"', "list"),
     ("18", "memoryint", "it calls the ``brk`` system call to request", "paragraph"),
-    ("alloc", "memoryint", "as --32 alloc.s -o alloc.o", "paragraph"),
+    ("alloc", "memoryint", "as --32 alloc.s -o alloc.o", "code"),
     ("19", "memoryint", "cne.gmu.edu/modules/vm", "list"),
     ("20", "counting", "a lot longer to do floating-point", "paragraph"),
     ("21", "counting", "endian_faq.html", "paragraph"),
@@ -80,7 +81,7 @@ PLACES: list[tuple[str, str, str, str]] = [
     ("text-codes", "memory", "computer uses ASCII code tables", "paragraph"),
     ("machine-cycles", "ctranslationap", "fewer machine cycles", "paragraph"),
     ("gcc", "ctranslationap", "by double-word aligning variables", "paragraph"),
-    ("gdb", "gdbap", "Linking would be the same as normal", "paragraph"),
+    ("gdb", "gdbap", "as --32 -g maximum.s -o maximum.o", "code"),
     ("34", "gdbap", "skips the pushing of", "paragraph"),
 ]
 
@@ -136,6 +137,14 @@ def position(lines: list[str], line: int, where: str) -> tuple[int, str]:
             while not lines[end - 1].strip():
                 end -= 1
             indent = ""
+        case "code":
+            while not lines[end].startswith("   "):
+                end += 1
+            while re.match(r"$|   ", lines[end]):
+                end += 1
+            while not lines[end - 1].strip():
+                end -= 1
+            indent = ""
         case _:
             raise ValueError(where)
     return end, indent
@@ -156,6 +165,9 @@ def add(chapter: str, texts: dict[str, str]) -> None:
         if of_chapter != chapter:
             continue
         text: str = path.read_text()
+        if " ".join(texts[item].split()) in " ".join(text.split()):
+            print(f"{chapter}: item {item}: already there")
+            continue
         places: list[re.Match[str]] = list(
             re.finditer(r"\s+".join(map(re.escape, words.split())), text)
         )
@@ -166,9 +178,6 @@ def add(chapter: str, texts: dict[str, str]) -> None:
         indent: str
         end, indent = position(lines, text[: places[0].start()].count("\n"), where)
         new: str = box(texts[item], indent)
-        if new in text:
-            print(f"{chapter}: item {item}: already there")
-            continue
         path.write_text("\n".join([*lines[:end], "", new, *lines[end:]]))
         print(f"{chapter}: item {item}: added")
 

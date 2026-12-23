@@ -56,11 +56,6 @@ assemble it like this:
 
    as --32 -g maximum.s -o maximum.o
 
-Linking would be the same as normal. "stabs" is the debugging format
-used by GDB. Now, to run the program under the debugger, you would type
-in ``gdb ./maximum``. Be sure that the source files are in the current
-directory. The output should look similar to this:
-
 .. admonition:: Out of Date
    :class: note
 
@@ -72,6 +67,11 @@ directory. The output should look similar to this:
    older versions of GDB too.
 
    *Added in 2026 by Bill Six and Claude.*
+
+Linking would be the same as normal. "stabs" is the debugging format
+used by GDB. Now, to run the program under the debugger, you would type
+in ``gdb ./maximum``. Be sure that the source files are in the current
+directory. The output should look similar to this:
 
 ::
 
