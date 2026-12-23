@@ -187,6 +187,14 @@ fewer machine cycles than accessing the local variable. However, that
 may not matter because the stack is more likely to be in physical memory
 (instead of swap) than the global variable is.
 
+.. admonition:: Out of Date
+   :class: note
+
+   On current processors the two take almost the same time. See the box
+   about addressing modes in :ref:`optimizationch`.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. index::
    single: volatile
 
@@ -501,7 +509,7 @@ do:
 
 ::
 
-   gcc -S file.c
+   gcc -m32 -S file.c
 
 The output will be in ``file.s``. It's not the most readable output -
 most of the variable names have been removed and replaced either with
@@ -514,6 +522,18 @@ Something else you might notice is that GCC reserves more stack space
 for local variables than we do, and then AND's %esp [1]_
 This is to increase memory and cache efficiency by double-word
 aligning variables.
+
+.. admonition:: Out of Date
+   :class: note
+
+   The original command was ``gcc -S file.c``. On a 64-bit system that
+   gives 64-bit assembly language, which does not look like the code in
+   this book. The ``-m32`` option asks for a 32-bit program, as ``--32``
+   does for ``as``. You will also see lines beginning with ``.cfi``;
+   they are notes for debuggers, and you can ignore them. The compiler
+   now rounds %esp down to a multiple of 16, not 8.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 .. index::
    single: ret
