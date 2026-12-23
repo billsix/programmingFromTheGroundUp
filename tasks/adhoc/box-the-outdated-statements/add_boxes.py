@@ -55,7 +55,7 @@ PLACES: list[tuple[str, str, str, str]] = [
     ("11", "functions", "register a lot faster", "paragraph"),
     ("10", "functions", "linuxbase.org/spec/refspecs", "list"),
     ("12", "linking", "The numbers in parenthesis may be different", "paragraph"),
-    ("13", "linking", "4 bytes on an x86 processor", "paragraph"),
+    ("13", "linking", "A ``long`` is also an integer number", "paragraph"),
     ("14", "linking", "node21.html", "list"),
     ("15", "memoryint", "addressed on Linux is location 0xbfffffff", "paragraph"),
     ("6", "memoryint", "between 16 and 512 Megabytes", "paragraph"),
