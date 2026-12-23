@@ -763,3 +763,18 @@ assembler, available online at
 http://www.gnu.org/software/binutils/manual/gas-2.9.1/as.html.
 Similarly, the manual for the GNU linker is available online at
 http://www.gnu.org/software/binutils/manual/ld-2.9.1/ld.html.
+
+.. admonition:: Out of Date
+   :class: note
+
+   All of these links have stopped working. The Intel manual is now
+   called *Intel 64 and IA-32 Architectures Software Developer's
+   Manual*, and it is free at
+   https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html.
+   Volume 1 describes the processor in general, volume 2 lists every
+   instruction, volume 3 is for people who write operating systems, and
+   volume 4 lists special registers. The manuals for the GNU assembler
+   and linker are at https://sourceware.org/binutils/docs/as/ and
+   https://sourceware.org/binutils/docs/ld/.
+
+   *Added in 2026 by Bill Six and Claude.*
