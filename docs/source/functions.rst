@@ -407,6 +407,16 @@ this purpose, which is why it is called the base pointer. You can use
 other registers in base pointer addressing mode, but the x86
 architecture makes using the %ebp register a lot faster.
 
+.. admonition:: Out of Date
+   :class: note
+
+   On current processors %ebp is no faster than another register for
+   this. When we timed both in 2026, there was no difference. The reason
+   to use %ebp is that everybody does: people who read your program, and
+   tools such as debuggers, expect to find the stack frame there.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 Global variables and static variables are accessed just like the memory
 we have been accessing memory in previous chapters. The only difference
 between the global and static variables is that static variables are
@@ -526,6 +536,20 @@ anymore). [5]_
    the documents available at http://www.linuxbase.org/spec/refspecs/
    Specifically, you should look for the *System V Application Binary
    Interface - Intel386 Architecture Processor Supplement*.
+
+.. admonition:: Out of Date
+   :class: note
+
+   This is the calling convention for 32-bit Linux programs, and it is
+   right for every program in this book. 64-bit Linux programs use
+   another one: the first six whole-number parameters go into registers
+   (%rdi, %rsi, %rdx, %rcx, %r8 and %r9), and only the rest are pushed
+   onto the stack. The ideas of a stack frame, a return address and
+   saved registers stay the same. The full descriptions are now kept at
+   https://gitlab.com/x86-psABIs/i386-ABI (32-bit) and
+   https://gitlab.com/x86-psABIs/x86-64-ABI (64-bit).
+
+   *Added in 2026 by Bill Six and Claude.*
 
 A Function Example
 ------------------
