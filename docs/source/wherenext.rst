@@ -142,6 +142,22 @@ languages, these will tell you all you need to know.
 
 -  *Linux Assembly Language Programming* by Bob Neveln
 
+.. admonition:: Out of Date
+   :class: note
+
+   Most of these are still good books, but many have newer editions, so
+   look for the latest one before you buy. *The Art of Computer
+   Programming* now also has volumes 4A and 4B. For books about one
+   language the age matters most, because the languages have changed.
+   For Java, Bruce Eckel's later book is *On Java 8*. For Python, the
+   current *Think Python* is free at
+   https://allendowney.github.io/ThinkPython/. Do not take methods for
+   protecting real secrets from *Applied Cryptography*, which is from
+   the 1990s; the same author's *Cryptography Engineering* (2010) is
+   newer.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 Specialized Topics
 ------------------
 
@@ -220,3 +236,17 @@ In assembly language, your best resources are on the web.
 
 -  http://www.azillionmonkeys.com/qed/asm.html - Paul Hsieh's x86
    Assembly Page
+
+.. admonition:: Out of Date
+   :class: note
+
+   Several of these sites have gone, and http://www.linuxassembly.org/
+   now belongs to somebody else. Its old contents are at
+   https://asm.sourceforge.net/. Intel's manuals are at
+   https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html.
+   *The Art of Assembly* is at
+   https://www.plantation-productions.com/Webster/. To learn how to make
+   programs fast on current processors, see Agner Fog's free manuals at
+   https://www.agner.org/optimize/.
+
+   *Added in 2026 by Bill Six and Claude.*
