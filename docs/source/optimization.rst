@@ -223,6 +223,19 @@ Inline Functions
    many functions, like recursive functions, which cannot be inlined
    because they call themselves either directly or indirectly.
 
+   .. admonition:: Out of Date
+      :class: note
+
+      Compilers have become much better at this. When you ask ``gcc`` to
+      optimize with ``-O2``, it inlines small functions by itself. It
+      can even turn some recursive functions into loops: given a
+      recursive factorial in C, it replaced the call ``factorial(5)``
+      with the number 120 and left no call at all. In a compiled
+      language, write clear functions and let the compiler do this work.
+      In assembly language you still have to do it yourself.
+
+      *Added in 2026 by Bill Six and Claude.*
+
 Optimized Instructions
    Often times there are multiple assembly language instructions which
    accomplish the same purpose. A skilled assembly language programmer
@@ -248,6 +261,20 @@ Addressing Modes
    addressing, the first element can be accessed the quickest. Since its
    offset is 0, you can access it using indirect addressing instead of
    base pointer addressing, which makes it faster.
+
+   .. admonition:: Out of Date
+      :class: note
+
+      Immediate and register addressing are still the fastest, because
+      they do not use memory. The modes that do use memory now take
+      almost the same time, so an offset of 0 gains you nothing. What
+      matters far more is where the data is. The processor keeps copies
+      of recently used memory in small, fast memories called caches.
+      Data found there arrives many times sooner than data from main
+      memory, so programs run faster when they use the same data, or
+      data close to it, again and again.
+
+      *Added in 2026 by Bill Six and Claude.*
 
 Data Alignment
    Some processors can access data on word-aligned memory boundaries
@@ -311,6 +338,19 @@ Parallelization
    parallelizable they are. The more parallelizable your application is,
    the better it can take advantage of multiprocessor and clustered
    computer configurations.
+
+   .. admonition:: Out of Date
+      :class: note
+
+      When this was written, a computer with several processors was
+      unusual. Today the chip in almost every PC and telephone contains
+      several complete processors, called cores, which work at the same
+      time; six or eight is common in a PC. A program does not use them
+      by itself. Unless it is written to divide its work, it runs on one
+      core while the others are idle. This makes parallelization much
+      more important than it was in 2004.
+
+      *Added in 2026 by Bill Six and Claude.*
 
 Statelessness
    As we've discussed, stateless functions and programs are those that
