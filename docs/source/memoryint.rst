@@ -128,6 +128,20 @@ where the stack pointer, %esp, is pointing. Further
 pushes on the stack move %esp down in memory. For example, the
 instruction
 
+.. admonition:: Out of Date
+   :class: note
+
+   The order described here is still right, but the numbers are not. On
+   a 64-bit Linux system, the stack of a 32-bit program starts near
+   0xffffffff, not at 0xbfffffff. The exact place is different each time
+   the program runs. Linux does this on purpose, because a program is
+   harder to attack when nobody can know in advance where its stack is.
+   For the same reason the first system break is not directly after the
+   ``.bss`` section but some random distance higher. Never write such an
+   address into your program as a fixed number.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 ::
 
        pushl %eax
@@ -200,6 +214,17 @@ enough to fit your program, and then tells the processor to pretend that
 this memory is actually at the address 0x0804800 to load your program
 into. Confused yet? Let me explain further.
 
+.. admonition:: Out of Date
+   :class: note
+
+   These numbers are from 2004. Memory is now measured in gigabytes; a
+   gigabyte is 1024 megabytes. In a survey of people who play computer
+   games, made in November 2026, about four in ten computers had 16
+   gigabytes, and nearly as many had 32. Everything else in this
+   explanation still holds, however much memory you have.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. index::
    single: virtual address
    single: physical address
@@ -241,6 +266,17 @@ blocks. So, if you access a "memory" location in your program, that
 location may not actually be in memory at all, but on disk. As the
 programmer you won't know the difference, though, because it is all
 handled behind the scenes by Linux.
+
+.. admonition:: Out of Date
+   :class: note
+
+   Swap space no longer has to be a partition, and you seldom need to
+   set it up yourself. Some distributions, such as Ubuntu, use an
+   ordinary file for it. Others, such as Fedora, do not use the disk by
+   default: they compress pages that are not being used and keep them in
+   a part of physical memory. The principle is the same in each case.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 Now, x86 processors cannot run instructions directly from disk, nor can
 they access data directly from disk. This requires the help of the
@@ -326,6 +362,14 @@ you start terminating your memory-hungry programs, but it's a pain.
    the program ``top``. The resident set size is listed under the column
    labelled "RSS".
 
+.. admonition:: Out of Date
+   :class: note
+
+   In current versions of ``top`` this column is labelled "RES". The
+   program ``ps`` still calls it "RSS".
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. _dynamicmemory:
 
 Getting More Memory
@@ -402,6 +446,18 @@ to request more memory. When you free memory it marks the block as
 unused so that future requests can retrieve it. In the next section we
 will look at building our own memory manager.
 
+.. admonition:: Out of Date
+   :class: note
+
+   The memory manager we are about to write uses only ``brk``, which
+   keeps it simple. The ``malloc`` function in today's C library uses
+   ``brk`` for small requests, but for large ones it uses another system
+   call, ``mmap``. ``mmap`` gives the program a separate piece of
+   memory, which can be handed back to Linux by itself. New programs
+   should call ``malloc`` or ``mmap`` and leave ``brk`` alone.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 A Simple Memory Manager
 -----------------------
 
@@ -427,7 +483,15 @@ To assemble the program, do the following:
 
 ::
 
-   as alloc.s -o alloc.o
+   as --32 alloc.s -o alloc.o
+
+   .. admonition:: Out of Date
+      :class: note
+
+      The original command had no ``--32``. On a 64-bit system it fails
+      without it; :ref:`firstprogs` explains the option.
+
+      *Added in 2026 by Bill Six and Claude.*
 
 Okay, now let's look at the code.
 
@@ -949,6 +1013,17 @@ can be found at the following locations:
 
 -  A paper on the 4.4 BSD memory allocator is available at
    http://docs.freebsd.org/44doc/papers/malloc.html
+
+.. admonition:: Out of Date
+   :class: note
+
+   Two of these links no longer work. The article on how Linux starts a
+   program is now at https://asm.sourceforge.net/articles/startup.html.
+   In place of the virtual memory course, read the introduction in the
+   Linux kernel's own documentation:
+   https://docs.kernel.org/admin-guide/mm/concepts.html.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 Review
 ------
