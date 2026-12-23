@@ -142,8 +142,8 @@ corrected without a mark in the text:
 -  In the chapter on code libraries, the command that shows the symbols
    of a library is ``objdump -T``, not ``objdump -R``.
 
--  In the chapter on memory, ``pushl`` moves %esp before it stores the
-   value, not after.
+-  In the chapter on intermediate memory topics, ``pushl`` moves %esp
+   before it stores the value, not after.
 
 -  In the same chapter, the ``brk`` system call does not return zero when
    it fails, and does not round the break up. The memory manager in

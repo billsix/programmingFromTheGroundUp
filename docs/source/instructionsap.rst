@@ -750,7 +750,7 @@ Intel has a set of comprehensive guides to their processors. These are
 available at http://www.intel.com/design/pentium/manuals/ Note that all
 of these use the Intel syntax, not the AT&T syntax. The most
 important ones are their *IA-32 Intel Architecture Software Developer's
-Manual* in its three volumes::
+Manual* in its three volumes:
 
 -  Volume 1: Basic Architecture (http://developer.intel.com/design/pentium4/manuals/245470.htm)
 

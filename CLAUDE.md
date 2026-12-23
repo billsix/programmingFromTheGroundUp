@@ -65,6 +65,10 @@ to compile to `.s`; non-host binaries aren't executed (would need qemu).
 
 - The book text is faithful to upstream — preserve wording; pre-existing typos are a
   fidelity-vs-polish call noted in `tasks/archive/2026/05/24/SESSION_NOTES.md`.
+- What is no longer true gets a box titled "Out of Date" after it, not a change to the
+  wording. Read `tasks/reference/outdated-statements-evidence.md` before changing one:
+  it has the box's format, sources and tests. Corrected mistakes are listed in "About
+  This Edition" in `docs/source/intro.rst`.
 - Generated assembly is meant to be *read* — keep the educational compiler flags.
 
 ## Tasks (in-flight)
