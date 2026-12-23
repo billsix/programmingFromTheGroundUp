@@ -50,7 +50,7 @@ void *allocate(unsigned size) {
     /* No fit — ask the kernel for more memory. */
     unsigned long new_break = current_break + HEADER_SIZE + size;
     unsigned long ret = (unsigned long)os_brk((void *)new_break);
-    if (ret == 0) {
+    if (ret != new_break) {
         return 0;
     }
 

@@ -1,27 +1,14 @@
-# Put a box beside each outdated statement in the book
+# The evidence behind the "Out of Date" boxes
 
-**Status:** ready; all 34 items approved 2026-12-23, work not started
+Each box in the book that begins "Out of Date" rests on an item below: what the book
+says, why it is no longer true, how that was checked and how sure it is. Read the item
+before you change a box, and update both. All of it was researched on 2026-12-23. The
+boxes for items 7 (`alloc.s`), 32 and 33 are worded differently from the text here,
+because the command itself was corrected.
 
-**Priority:** 4
-
-**Difficulty:** 4
-
-**Created:** 2026-12-23
-
-## BLUF
-
-The book dates from 2004, and some of what it says about computers is no longer true.
-Leave the original words alone, and after each outdated statement add a box that says so
-and gives the current facts. The research is done: 34 places, listed below with proposed
-text and all approved. Done means that every item has its box, the book builds in HTML,
-PDF and EPUB, and the boxes that apply are in spimulator's copy of the book too.
-**Nothing in the book has been changed yet.**
-
-## The list
-
-Asked for by William Emerison Six <billsix@gmail.com>, 2026-12-23: do the research
-first, and list everything for confirmation before any work on the book. The proposed
-wording is under each number in "The list in full".
+A box is an admonition titled "Out of Date", placed after the statement (after the code,
+when the statement leads into code), ending with "*Added in 2026 by Bill Six and
+Claude.*" The original wording stays.
 
 |  | File | Outdated statement | Importance |
 | -- | -- | -- | -- |
@@ -62,61 +49,6 @@ wording is under each number in "The list in full".
 
 *Required* means a reader is misled or stopped; *useful* that the reader is better off
 knowing; *minor* that little is lost without it.
-
-## Decisions
-
-By William Emerison Six <billsix@gmail.com>, 2026-12-23:
-
-1. All 34 items get a box.
-2. Items 7 (`alloc.s`), 32 and 33 are commands that fail, or give the wrong kind of
-   code. The command itself is corrected, with a short box saying what changed. This
-   edition already adds `--32` to other commands.
-3. The nine plain errors found on the way have a task of their own,
-   `tasks/correct-the-plain-errors.md`.
-4. The credit line in "The box" is right as written.
-5. When the boxes are done here, the changes go to the MIPS version of this book in
-   github.com/billsix/spimulator (`pgu/`), which is a fork of it (step 6 of the plan).
-
-## The box
-
-The book already sets such notes as titled boxes, for example "Compatibility Note" in
-`docs/source/linking.rst` and "Resident Set Size" in `docs/source/memoryint.rst`. These
-use the same directive, with one title throughout, so that a reader learns to know them:
-
-```rst
-.. admonition:: Out of Date
-   :class: note
-
-   These numbers are from 2004. Memory is now measured in gigabytes; ...
-
-   *Added in 2026 by Bill Six and Claude.*
-```
-
-The box goes directly after the statement. Where the same statement appears in several
-places, the item says which place gets the box and which a cross-reference.
-
-## Plan
-
-1. Add the boxes, one commit per chapter, and correct the commands of decision 2. The
-   original wording stays (`CLAUDE.md`, "Conventions").
-2. Say once, near the front of the book, what the boxes are and who wrote them.
-3. Re-fetch every address used in a box on the day it is added.
-4. Test every command a box gives, in the project's container. The GTK 4 command (item
-   27\) needs `gtk4-devel`, which the image lacks; drop the command if it cannot be
-   tested.
-5. `make html`, `make pdf` and `make epub`, and look at one box in each.
-6. **Carry the changes over to spimulator's copy**, github.com/billsix/spimulator
-   `pgu/docs/source/`, on a branch there. It is a fork, rewritten for MIPS, so go item
-   by item rather than copying files:
-   - The quoted words, or some of them, are still in that copy for items 1, 2, 6, 8, 20,
-     21, 22, 24, 25, 31 and 32 (searched 2026-12-23). Start with those. In 8 and 32 only
-     part of the passage is left.
-   - For the other 23 the words are gone, but the same claim may be there in other words
-     (links and book lists especially). Read each passage.
-   - A box about x86 (registers, `int $0x80`, `--32`, `ldd` output) does not belong in
-     the MIPS version. Reword or leave out, and record which.
-   - Say near the front of that book, too, what the boxes are. Its gates are
-     `make html`, `make pdf` and `make epub` in spimulator.
 
 ## How far to trust the list
 
@@ -826,30 +758,6 @@ Quotations are in curly quotes and exact, apart from line breaks.
 - FDL 1.1: "or any later version" covers version 1.3.
 - The year 2038: the book never uses the time calls.
 - X Window System against Wayland (guiap.rst): X programs still run.
-
-#### Errors found on the way (wrong from the start, not outdated)
-
-These do not suit an "out of date" box. They are corrected in
-`tasks/correct-the-plain-errors.md`.
-
-- memoryint.rst: `brk` never returns 0 on failure. It returns the current break (tested,
-  and stated in the manual page), so `alloc.s` cannot notice that memory has run out. It
-  also does not round the break up to a page (tested).
-- memoryint.rst: the instructions given as equal to `pushl` and `popl` are in the wrong
-  order.
-- firstprog.rst: `.int` is described as two storage locations; the assembler reserves
-  four (tested).
-- robust.rst: `jl continue_processing` tests the wrong way round; it should be `jge` or
-  `jns`.
-- ctranslationap.rst: in the while loop, `jge loop_end` after `cmpl %eax, %ebx` is the
-  wrong way round for `a < b`; it should be `jle`.
-- linking.rst: `objdump -R` lists relocations, not the symbols a library defines;
-  `objdump -T` does that (tested).
-- gdbap.rst: `print/$eax` prints decimal (tested); hexadecimal is `print/x $eax`.
-- gdbap.rst, LLDB table (newer text): `breakpoint set --line` *linenum* fails before the
-  program has run. It needs `--file maximum.s` as well (tested).
-- instructionsap.rst: volume 1 of the Intel manual is "Basic Architecture", not "System
-  Programming Guide"; and `mov`, `lea`, `push` and `jmp` do not affect the flags.
 
 ### Links
 

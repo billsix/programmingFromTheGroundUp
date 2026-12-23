@@ -45,3 +45,6 @@ Document History
    fragments in the text, and spelling throughout.  Added an LLDB
    quick-reference to the GDB appendix, and C versions of the example
    programs that compile to several processors' assembly language.
+   Added the "Out of Date" boxes, corrected the commands that no longer
+   work on current systems, and corrected the mistakes listed in "About
+   This Edition" in the first chapter.

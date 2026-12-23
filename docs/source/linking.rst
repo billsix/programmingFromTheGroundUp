@@ -255,6 +255,21 @@ libraries have to be loaded before the program can be run. If you are
 interested, run the ``ldd`` program on various programs that are on your
 Linux distribution, and see what libraries they rely on.
 
+.. admonition:: Out of Date
+   :class: note
+
+   Your output will look a little different. There is one more line,
+   ``linux-gate.so.1``, which is a small library supplied by Linux
+   itself and not by a file, and the numbers in parentheses change each
+   time you run the command. A 64-bit system keeps two sets of
+   libraries. On Fedora the 32-bit ones, which our programs use, are in
+   ``/lib`` and the 64-bit ones are in ``/lib64``; other distributions
+   use other directories. If the linker cannot find ``-lc``, install the
+   32-bit C library for developers. On Fedora its name is
+   ``glibc-devel.i686``.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 Finding Information about Libraries
 -----------------------------------
 
@@ -397,6 +412,17 @@ the main ones:
 ``long``
    A ``long`` is also an integer number (4 bytes on an x86 processor).
 
+   .. admonition:: Out of Date
+      :class: note
+
+      These sizes are right for 32-bit programs, the kind in this book.
+      In a 64-bit Linux program a ``long`` and a pointer are each 8
+      bytes, while an ``int`` is still 4. Remember this if you call your
+      assembly language functions from a C program: both must be built
+      as 32-bit programs. The ``gcc`` option for that is ``-m32``.
+
+      *Added in 2026 by Bill Six and Claude.*
+
 ``long long``
    A ``long long`` is an integer number that's larger than a ``long`` (8
    bytes on an x86 processor).
@@ -483,7 +509,7 @@ That's how to read function documentation. Now, let's get back to the
 question of how to find out about libraries. Most of your system
 libraries are in ``/usr/lib`` or ``/lib``. If you want to
 just see what symbols they define, just run
-``objdump -R FILENAME`` where ``FILENAME`` is the full path to
+``objdump -T FILENAME`` where ``FILENAME`` is the full path to
 the library. The output of that isn't too helpful, though, for finding
 an interface that you might need. Usually, you have to know what library
 you want at the beginning, and then just read the documentation. Most
@@ -648,6 +674,19 @@ on the Internet:
 -  http://linux4u.jinr.ru/usoft/WWW/www_debian.org/Documentation/elf/node21.html
    contains a good introduction to programming position-independent code
    for shared libraries under Linux.
+
+.. admonition:: Out of Date
+   :class: note
+
+   These links have stopped working. The two Linux Journal articles are
+   now at https://www.linuxjournal.com/article/1059 and
+   https://www.linuxjournal.com/article/1060. For a thorough explanation
+   of shared libraries, read *How To Write Shared Libraries* by Ulrich
+   Drepper, at https://www.akkadia.org/drepper/dsohowto.pdf. The manual
+   page for the dynamic linker is at
+   https://man7.org/linux/man-pages/man8/ld.so.8.html.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 Review
 ------

@@ -220,15 +220,12 @@ move_break:                      #if we've made it here, that
 	int   $LINUX_SYSCALL     
 	               #under normal conditions, this should
 	               #return the new break in %eax, which
-	               #will be either 0 if it fails, or
-	               #it will be equal to or larger than
-	               #we asked for.  We don't care 
-	               #in this program where it actually
-	               #sets the break, so as long as %eax
-	               #isn't 0, we don't care what it is
+	               #is the one we asked for.  If it
+	               #fails, it returns the old break,
+	               #which is not equal to %ebx
 
-	cmpl  $0, %eax           #check for error conditions
-	je    error
+	cmpl  %ebx, %eax         #check for error conditions
+	jne   error
 
 	popl  %ebx               #restore saved registers
 	popl  %ecx

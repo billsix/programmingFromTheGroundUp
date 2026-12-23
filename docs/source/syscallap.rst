@@ -163,9 +163,31 @@ system call from section 2 of the UNIX manual. However, this refers to
 the usage of the system call from the C programming language, and may or
 may not be directly helpful.
 
+.. admonition:: Out of Date
+   :class: note
+
+   64-bit programs use other numbers for these calls. See the box about
+   ``int $0x80`` in :ref:`assemblyoutline`.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. index::
    single: system calls
 
 For information on how system calls are implemented on Linux, see the
 Linux Kernel 2.4 Internals section on how system calls are implemented
 at http://www.faqs.org/docs/kernel_2_4/lki-2.html#ss2.11
+
+.. admonition:: Out of Date
+   :class: note
+
+   These two pages describe Linux as it was in about 2001. The calls in
+   the table above still work with the same numbers in 32-bit programs,
+   but Linux has gained many more since. The current list, with a page
+   on each call, is at
+   https://man7.org/linux/man-pages/man2/syscalls.2.html. It is written
+   for C programmers, but it gives the parameters in the order in which
+   you put them into the registers. For how a call travels through a
+   newer kernel, read https://lwn.net/Articles/604287/.
+
+   *Added in 2026 by Bill Six and Claude.*

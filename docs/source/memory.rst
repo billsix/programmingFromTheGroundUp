@@ -47,6 +47,15 @@ memory is that you can store all different kinds of things in a PO Box,
 but you can only store a single number in a computer memory storage
 location.
 
+.. admonition:: Out of Date
+   :class: note
+
+   Computers now have far more memory than this. A computer with 16
+   gigabytes, a common size in 2026, has about 17 billion of these
+   storage locations. (16 × 1024 × 1024 × 1024 = 17,179,869,184.)
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. figure:: _static/mailbox.png
    :alt: Memory locations are like PO Boxes
 
@@ -226,6 +235,14 @@ To print out the number 100, you would give the computer the sequence of
 numbers 49, 48, 48. A list of ASCII characters and their numeric codes
 is found in :ref:`asciilisting`.
 
+.. admonition:: Out of Date
+   :class: note
+
+   The table used today is UTF-8, which contains ASCII. See the box in
+   :ref:`asciilisting`.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. index::
    single: ASCII
 
@@ -277,6 +294,18 @@ to use for another purpose. A number becomes an ASCII code when you
 attempt to display it. A number becomes an address when you try to look
 up the byte it points to. Take a moment to think about this, because it
 is crucial to understanding how computer programs work.
+
+.. admonition:: Out of Date
+   :class: note
+
+   This describes the 32-bit x86 processors for which the book was
+   written. The processors in today's PCs are 64-bit: their registers
+   are eight bytes long, and they can use far more than 4294967296 bytes
+   of memory. They can also run 32-bit programs, and that is what you
+   will write in this book. So for every program here, a register and a
+   word are four bytes long, just as the text says.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 .. index::
    single: pointers

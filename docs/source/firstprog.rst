@@ -104,6 +104,19 @@ typing in the command
 
    ./exit
 
+.. admonition:: Out of Date
+   :class: note
+
+   The original book had no ``--32`` and no ``-m elf_i386``, because
+   every PC was a 32-bit one. On today's 64-bit systems the assembler
+   and linker make 64-bit programs unless told otherwise. ``--32`` tells
+   ``as``, and ``-m elf_i386`` tells ``ld``, to make the 32-bit programs
+   this book teaches. If you see "invalid instruction suffix" or
+   "incompatible with i386:x86-64 output", you have probably left one of
+   them out.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. index::
    single: ./
    single: echo
@@ -415,6 +428,19 @@ control. In this case, all we're doing is asking Linux to terminate the
 program, in which case we won't be back in control. If we didn't signal
 the interrupt, then no system call would have been performed.
 
+.. admonition:: Out of Date
+   :class: note
+
+   This is how 32-bit programs call Linux, and it still works. 64-bit
+   programs do it differently: they use an instruction named
+   ``syscall``, they pass the values in other registers, and the numbers
+   are different. For example, exit is number 1 here but number 60 in a
+   64-bit program. If you read newer assembly programs, or look up a
+   system call number on the web, check first whether it is for 32-bit
+   (often called i386) or 64-bit (x86-64).
+
+   *Added in 2026 by Bill Six and Claude.*
+
 .. admonition:: Quick System Call Review
    :class: note
 
@@ -650,9 +676,10 @@ There are several different types of memory locations other than
    to numbers between 0 and 255.
 
 ``.int``
-   Ints (which differ from the ``int`` instruction) take up two storage
-   locations for each number. These are limited to numbers between 0
-   and 65535. [9]_
+   Ints (which differ from the ``int`` instruction) take up four storage
+   locations for each number, the same as ``.long``. To use only two
+   storage locations for each number, write ``.short``. Those are limited
+   to numbers between 0 and 65535. [9]_
 
 ``.long``
    Longs take up four storage locations. This is the same amount of
@@ -1253,6 +1280,14 @@ Going Further
    prefix to indicate the larger registers (i.e. %rax is the
    64-bit version of eax). However, these processors are not widely
    used, and are not covered in this book.
+
+   .. admonition:: Out of Date
+      :class: note
+
+      This is no longer true. Nearly every PC sold today has such a
+      processor. The book still does not cover the 64-bit registers.
+
+      *Added in 2026 by Bill Six and Claude.*
 
 .. [6]
    You may be wondering why it's ``0x80`` instead of just ``80``. The

@@ -93,11 +93,72 @@ list is open for any type of question or discussion along the lines of
 this book. You can subscribe to this list by going to
 http://mail.nongnu.org/mailman/listinfo/pgubook-readers.
 
+.. admonition:: Out of Date
+   :class: note
+
+   The page for this mailing list has moved to
+   https://lists.nongnu.org/mailman/listinfo/pgubook-readers. As of 2026
+   the list still exists but is very quiet, so you may wait a long time
+   for an answer. Its old messages are still worth searching.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 If you are thinking of using this book for a class on computer
 programming but do not have access to Linux computers for your students,
 I highly suggest you try to find help from the K-12 Linux Project. Their
 website is at http://www.k12linux.org/ and they have a helpful and
 responsive mailing list available.
+
+.. admonition:: Out of Date
+   :class: note
+
+   The K-12 Linux Project is no longer active, and its website is gone.
+   A school no longer needs special machines to teach this book. Linux
+   can be started from a USB stick without changing the computer, or run
+   in a window inside Windows or macOS with a program called a virtual
+   machine. Both ways are free. The computer must have an Intel or AMD
+   type of processor.
+
+   *Added in 2026 by Bill Six and Claude.*
+
+About This Edition
+------------------
+
+The first version of this book is from 2004, and computers have changed
+since then. The original words have been left as they were. Where
+something is no longer true, a box titled "Out of Date" follows it, with
+what is true in 2026. Those boxes were written by Bill Six and Claude,
+an AI model.
+
+A few statements were mistakes from the start, and these have been
+corrected without a mark in the text:
+
+-  In :ref:`firstprogs`, ``.int`` takes up four storage locations for
+   each number, not two.
+
+-  In the chapter on robust programs, the test for a file that could not
+   be opened jumps with ``jge``, not ``jl``.
+
+-  In the chapter on code libraries, the command that shows the symbols
+   of a library is ``objdump -T``, not ``objdump -R``.
+
+-  In the chapter on intermediate memory topics, ``pushl`` moves %esp
+   before it stores the value, not after.
+
+-  In the same chapter, the ``brk`` system call does not return zero when
+   it fails, and does not round the break up. The memory manager in
+   ``alloc.s`` now notices when there is no more memory.
+
+-  In the appendix on C, the ``while`` loop ends with ``jle``, not
+   ``jge``.
+
+-  In the appendix on instructions, the instructions that move data or
+   jump do not change the flags, and the first volume of the Intel manual
+   is *Basic Architecture*.
+
+-  In the appendix on GDB, ``print/x $eax`` is the command that prints in
+   hexadecimal, and LLDB needs the name of the source file to set a
+   breakpoint at a line.
 
 Your Tools
 ----------
@@ -120,11 +181,36 @@ for new people, and will help you from everything from installing Linux
 to learning to use it most efficiently. A listing of GNU/Linux User's
 Groups is available at http://www.linux.org/groups/
 
+.. admonition:: Out of Date
+   :class: note
+
+   Both of these addresses have stopped working. A good free replacement
+   for the guide is *The Linux Command Line* by William Shotts, at
+   https://linuxcommand.org/tlcl.php. There is no longer one central
+   list of user groups; search for "Linux user group" with the name of
+   your town, or use the forum of the distribution you install.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 All of these programs have been tested using Red Hat Linux 8.0, and
 should work with any other GNU/Linux distribution, too. [2]_ They will
 not work with non-Linux operating systems such as BSD or other systems.
 However, all of the *skills* learned in this book should be easily
 transferable to any other system.
+
+.. admonition:: Out of Date
+   :class: note
+
+   Red Hat Linux 8.0 came out in 2002 and is no longer available. The
+   programs in this edition were run on Fedora 45 in 2026. Linux for PCs
+   is now 64-bit, while this book teaches the older 32-bit instructions,
+   which 64-bit Intel and AMD processors can still run. That is why the
+   commands in this edition have extra options such as ``--32``. The
+   processors that will not work with this book are now mostly ARM ones,
+   which are found in Apple's newer Macs, in the Raspberry Pi and in
+   most telephones.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 .. index::
    single: GNU/Linux
@@ -152,6 +238,22 @@ you can download Knoppix from http://www.knoppix.org/ Knoppix is a
 GNU/Linux distribution that boots from CD so that you don't have to
 actually install it. Once you are done using it, you just reboot and
 remove the CD and you are back to your regular operating system.
+
+.. admonition:: Out of Date
+   :class: note
+
+   Do not use telnet: it sends your password over the network where
+   others can read it. Its replacement is called ssh. Windows, macOS and
+   Linux all have an ``ssh`` command, and PuTTY is at
+   https://www.chiark.greenend.org.uk/~sgtatham/putty/ (the address
+   above is wrong). You may not need a remote account at all. On Windows
+   you can install Linux beside your other programs with the Windows
+   Subsystem for Linux
+   (https://learn.microsoft.com/en-us/windows/wsl/install), and most
+   distributions can now be started from a USB stick without installing
+   them.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 .. index::
    single: GNU/Linux

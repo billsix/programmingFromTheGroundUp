@@ -188,6 +188,22 @@ Finally, we have a version in Python. Type it in as gnome-example.py:
 
 To run it type ``python gnome-example.py``.
 
+.. admonition:: Out of Date
+   :class: note
+
+   The assembly language and Python programs in this appendix use GNOME
+   libraries from about 2002, which GNOME no longer uses, so they will
+   not build or run on a current system. Read them to see how a
+   graphical program is put together. The C program has been rewritten
+   for GTK 4, the current library, so its functions have other names
+   than the ones explained here. Build it with ``gcc -Wall $(pkg-config
+   --cflags gtk4) gnome-example-c.c -o gnome-example-c $(pkg-config
+   --libs gtk4)``. You need the GTK 4 package for developers, called
+   ``gtk4-devel`` on Fedora. GTK has its own introduction at
+   https://docs.gtk.org/gtk4/getting_started.html.
+
+   *Added in 2026 by Bill Six and Claude.*
+
 GUI Builders
 ------------
 
@@ -212,6 +228,18 @@ There are GUI builders for most programming environments. Borland has a
 range of tools that will build GUIs quickly and easily on Linux and
 Win32 systems. The KDE environment has a tool called QT Designer which
 helps you automatically develop the GUI for their system.
+
+.. admonition:: Out of Date
+   :class: note
+
+   GLADE is no longer developed; its last release was in 2022. A newer
+   tool for GNOME programs is called Cambalache. For programs that use
+   the Qt library there is Qt Widgets Designer
+   (https://doc.qt.io/qt-6/qtdesigner-manual.html). Borland no longer
+   sells its tools, and the Linux version was given up. Many programmers
+   now write the screen layout as text instead of drawing it.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 There is a broad range of choices for developing graphical applications,
 but hopefully this appendix gave you a taste of what GUI programming is
