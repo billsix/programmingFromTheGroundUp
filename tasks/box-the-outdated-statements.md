@@ -1,6 +1,6 @@
 # Put a box beside each outdated statement in the book
 
-**Status:** proposed; waiting for the maintainer to confirm the list
+**Status:** ready; all 34 items approved 2026-12-23, work not started
 
 **Priority:** 4
 
@@ -13,15 +13,15 @@
 The book dates from 2004, and some of what it says about computers is no longer true.
 Leave the original words alone, and after each outdated statement add a box that says so
 and gives the current facts. The research is done: 34 places, listed below with proposed
-text. Done means that every item the maintainer approves has its box, and the book
-builds in HTML, PDF and EPUB. **Nothing in the book has been changed yet.**
+text and all approved. Done means that every item has its box, the book builds in HTML,
+PDF and EPUB, and the boxes that apply are in spimulator's copy of the book too.
+**Nothing in the book has been changed yet.**
 
-## What to confirm
+## The list
 
 Asked for by William Emerison Six <billsix@gmail.com>, 2026-12-23: do the research
-first, and list everything for confirmation before any work on the book. An answer can
-be as short as "all", "all but 16 and 28", or "the required ones". The proposed wording
-is under each number in "The list in full".
+first, and list everything for confirmation before any work on the book. The proposed
+wording is under each number in "The list in full".
 
 |  | File | Outdated statement | Importance |
 | -- | -- | -- | -- |
@@ -63,15 +63,19 @@ is under each number in "The list in full".
 *Required* means a reader is misled or stopped; *useful* that the reader is better off
 knowing; *minor* that little is lost without it.
 
-## Questions
+## Decisions
 
-1. Which of the 34 items should be done? Recommended: all of them.
+By William Emerison Six <billsix@gmail.com>, 2026-12-23:
+
+1. All 34 items get a box.
 2. Items 7 (`alloc.s`), 32 and 33 are commands that fail, or give the wrong kind of
-   code. Should the command itself be corrected, with a short box saying what changed?
-   Recommended: yes. This edition already adds `--32` to other commands.
-3. The research also found nine plain errors: wrong when written, not outdated ("Errors
-   found on the way", below). Should they get a task of their own? Recommended: yes.
-4. Is the credit line in "The box" right? The initials or the date could go.
+   code. The command itself is corrected, with a short box saying what changed. This
+   edition already adds `--32` to other commands.
+3. The nine plain errors found on the way have a task of their own,
+   `tasks/correct-the-plain-errors.md`.
+4. The credit line in "The box" is right as written.
+5. When the boxes are done here, the changes go to the MIPS version of this book in
+   github.com/billsix/spimulator (`pgu/`), which is a fork of it (step 6 of the plan).
 
 ## The box
 
@@ -91,16 +95,28 @@ use the same directive, with one title throughout, so that a reader learns to kn
 The box goes directly after the statement. Where the same statement appears in several
 places, the item says which place gets the box and which a cross-reference.
 
-## Plan, once confirmed
+## Plan
 
-1. Add the approved boxes, one commit per chapter, and correct the commands approved in
-   question 2. The original wording stays (`CLAUDE.md`, "Conventions").
+1. Add the boxes, one commit per chapter, and correct the commands of decision 2. The
+   original wording stays (`CLAUDE.md`, "Conventions").
 2. Say once, near the front of the book, what the boxes are and who wrote them.
 3. Re-fetch every address used in a box on the day it is added.
 4. Test every command a box gives, in the project's container. The GTK 4 command (item
    27\) needs `gtk4-devel`, which the image lacks; drop the command if it cannot be
    tested.
 5. `make html`, `make pdf` and `make epub`, and look at one box in each.
+6. **Carry the changes over to spimulator's copy**, github.com/billsix/spimulator
+   `pgu/docs/source/`, on a branch there. It is a fork, rewritten for MIPS, so go item
+   by item rather than copying files:
+   - The quoted words, or some of them, are still in that copy for items 1, 2, 6, 8, 20,
+     21, 22, 24, 25, 31 and 32 (searched 2026-12-23). Start with those. In 8 and 32 only
+     part of the passage is left.
+   - For the other 23 the words are gone, but the same claim may be there in other words
+     (links and book lists especially). Read each passage.
+   - A box about x86 (registers, `int $0x80`, `--32`, `ldd` output) does not belong in
+     the MIPS version. Reword or leave out, and record which.
+   - Say near the front of that book, too, what the boxes are. Its gates are
+     `make html`, `make pdf` and `make epub` in spimulator.
 
 ## How far to trust the list
 
@@ -813,7 +829,8 @@ Quotations are in curly quotes and exact, apart from line breaks.
 
 #### Errors found on the way (wrong from the start, not outdated)
 
-These do not suit an "out of date" box; they may deserve a separate task.
+These do not suit an "out of date" box. They are corrected in
+`tasks/correct-the-plain-errors.md`.
 
 - memoryint.rst: `brk` never returns 0 on failure. It returns the current break (tested,
   and stated in the manual page), so `alloc.s` cannot notice that memory has run out. It
