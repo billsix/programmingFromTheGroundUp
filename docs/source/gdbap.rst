@@ -49,17 +49,29 @@ When you run the program, it just goes in an infinite loop - it never
 exits. To determine the cause, you need to run the program under GDB.
 However, to do this, you need to have the assembler include debugging
 information in the executable. All you need to do to enable this is to
-add the ``--gstabs`` option to the ``as`` command. So, you would
+add the ``-g`` option to the ``as`` command. So, you would
 assemble it like this:
 
 ::
 
-   as -32 --gstabs maximum.s -o maximum.o
+   as --32 -g maximum.s -o maximum.o
 
 Linking would be the same as normal. "stabs" is the debugging format
 used by GDB. Now, to run the program under the debugger, you would type
 in ``gdb ./maximum``. Be sure that the source files are in the current
 directory. The output should look similar to this:
+
+.. admonition:: Out of Date
+   :class: note
+
+   The original command used ``--gstabs`` in place of ``-g``, which is
+   why the text speaks of "stabs". The assembler still accepts that
+   option, but GDB 18 and later say "stabs debug information is not
+   supported" and cannot show your source code. ``-g`` stores the same
+   kind of information in a newer format called DWARF, and works with
+   older versions of GDB too.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 ::
 
@@ -257,6 +269,16 @@ could set a breakpoint for the factorial function by typing in
 ``break factorial``. This will cause the debugger to break immediately
 after the function call and the function setup (it skips the pushing of
 %ebp and the copying of %esp).
+
+.. admonition:: Out of Date
+   :class: note
+
+   When you assemble with ``-g``, GDB now stops at the first instruction
+   of the function, before %ebp is pushed. Type ``stepi`` twice to get
+   past the two setup instructions before you look at the parameters
+   through %ebp.
+
+   *Added in 2026 by Bill Six and Claude.*
 
 .. index::
    single: nexti
@@ -484,7 +506,7 @@ have shorter GDB-compatibility aliases (``b``, ``c``, ``s``, ``n``,
 ``si``, ``ni``, ``bt``, etc.) which behave the same as in GDB.
 
 To start an LLDB session in place of GDB, assemble with
-``--gstabs`` as before and then run ``lldb ./maximum`` instead of
+``-g`` as before and then run ``lldb ./maximum`` instead of
 ``gdb ./maximum``.  Parameters listed in brackets are optional.
 
 .. list-table:: Miscellaneous
