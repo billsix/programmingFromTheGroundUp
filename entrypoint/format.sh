@@ -1,5 +1,5 @@
 #!/bin/env bash
-# Format the C (clang-format) and the tracked Markdown (mdformat). Runs every step and
+# Format the C (clang-format) and the Markdown (mdformat). Runs every step and
 # fails if any failed. In the container it cds to the repo mount; on the host, run it
 # from the repo root.
 [ -d /pgu ] && cd /pgu

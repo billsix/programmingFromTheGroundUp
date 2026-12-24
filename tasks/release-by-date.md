@@ -1,6 +1,13 @@
 # Release the book by date
 
-**Status:** ready (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-24)
+**Status:** blocked (approved by the maintainer on 2026-12-24, to start "once impo's
+next release publishes every book"; no question is open)
+
+**Blocked on:** a release of github.com/billsix/impo with all 216 files (three for each
+of 72 books). `v2026.12.23` has 213.
+
+**Recheck:** the command in impo's `tasks/check-the-first-release-on-github.md`: its
+latest release lists `elementary-differential-equations.pdf`. Then start.
 
 **Priority:** 3
 
