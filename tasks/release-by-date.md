@@ -11,8 +11,8 @@
 ## BLUF
 
 The next release is named for its day, `vYYYY.MM.DD`, instead of `v0.0.2`, and the book
-itself shows that date. Done means `make release-artifacts` with such a version makes the
-three files, the date is on the title page and in the EPUB, and `README.md` has the
+itself shows that date. Done means `make release-artifacts` with such a version makes
+the three files, the date is on the title page and in the EPUB, and `README.md` has the
 command.
 
 ## Context (read first)
@@ -27,16 +27,16 @@ command.
 - **`.github/workflows/release.yml`** runs on any `v*` tag and passes the tag as
   `RELEASE_VERSION` to `make release-artifacts` and `make image-push`, so the file names
   and the image's tag on ghcr.io follow by themselves.
-- **`docs/source/conf.py` has `release = '0.0.1'` written in it.** That is what the PDF and
-  the EPUB show, and nothing connects it to the tag.
+- **`docs/source/conf.py` has `release = '0.0.1'` written in it.** That is what the PDF
+  and the EPUB show, and nothing connects it to the tag.
 
 ## Plan
 
 1. `docs/source/conf.py`: take `release` from an environment variable, with today's date
    when it is not set. It must never be empty (EPUB 3 needs it).
-2. `Makefile`: pass `RELEASE_VERSION` without its `v` into the container for the HTML, PDF
-   and EPUB builds; when it is not a dated version (its default is `git describe`), pass
-   nothing.
+2. `Makefile`: pass `RELEASE_VERSION` without its `v` into the container for the HTML,
+   PDF and EPUB builds; when it is not a dated version (its default is `git describe`),
+   pass nothing.
 3. `README.md`, "Release": the command, and the example names:
    `tag=v$(date +%Y.%m.%d); git tag "$tag" && git push github "$tag"`, after pushing the
    commit. A second release on one day adds `.1`. The comments in `Makefile` and
@@ -47,8 +47,8 @@ command.
    https://api.github.com/repos/billsix/programmingFromTheGroundUp/actions/runs
 
 `ubuntu-latest` on GitHub is Ubuntu 26.04 since the last release. It refuses Ghostscript
-(`/usr/bin/gs`) files outside `/home`, `/mnt`, `/media` and `/tmp`, inside containers too.
-A search on 2026-12-24 found no use of it in this repository.
+(`/usr/bin/gs`) files outside `/home`, `/mnt`, `/media` and `/tmp`, inside containers
+too. A search on 2026-12-24 found no use of it in this repository.
 
 ## Open questions
 
